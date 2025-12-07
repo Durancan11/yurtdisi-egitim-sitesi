@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+    <title>Global Vizyon - Hakkımızda 🏢</title>
+    <meta name="keywords" content="hakkımızda, eğitim danışmanlığı, vizyon, misyon">
+    <meta name="description" content="Global Vizyon Yurtdışı Eğitim Danışmanlığı hakkında bilgiler.">
+    <meta name="author" content="">
+    
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.0.0-beta.2.4/assets/owl.carousel.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="images/fevicon.png" type="image/gif" />
+    <link rel="stylesheet" href="css/jquery.mCustomScrollbar.min.css">
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Poppins:400,600,700,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.css" media="screen">
+
+    <style>
+        /* --- GENEL TASARIM İYİLEŞTİRMELERİ --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden; /* Taşmaları engelle */
+        }
+        
+        /* Renk Paleti */
+        :root {
+            --primary-yellow: #fcce2d; 
+            --dark-bg: #1f1f1f;       
+            --darker-bg: #121212;     
+            --text-white: #ffffff;
+            --text-grey: #cccccc;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* HAKKIMIZDA BÖLÜMÜ */
+        .news_section {
+            background-color: var(--dark-bg) !important;
+            padding: 80px 0;
+        }
+
+        .news_taital {
+            color: var(--text-white) !important;
+            font-size: 48px !important;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .lorem_text {
+            color: var(--text-grey) !important;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-top: 20px;
+            font-weight: 300;
+        }
+        
+        /* Özel Sarı Etiket */
+        .date_text {
+            display: inline-block;
+            background: rgba(252, 206, 45, 0.1);
+            color: var(--primary-yellow) !important;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 5px 15px;
+            border-radius: 20px;
+            border: 1px solid var(--primary-yellow);
+            margin-bottom: 15px;
+        }
+
+        /* Resim Alanı Efekti */
+        .about-img-wrapper {
+            position: relative;
+            padding: 10px;
+            border: 2px dashed rgba(255,255,255,0.2);
+            border-radius: 15px;
+        }
+        .about-img-wrapper img {
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            transition: transform 0.4s;
+        }
+        .about-img-wrapper:hover img {
+            transform: scale(1.02);
+        }
+
+        /* --- GELİŞMİŞ İSTATİSTİK (CHART) BÖLÜMÜ --- */
+        .stats-section {
+            background-color: var(--darker-bg);
+            /* Hafif bir desen ekleyelim */
+            background-image: radial-gradient(circle at center, #1f1f1f 0%, #000 100%);
+            color: #fff;
+            padding: 100px 0;
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+        }
+
+        .stat-box-modern {
+            background: rgba(255, 255, 255, 0.05); /* Glassmorphism */
+            padding: 30px 15px;
+            border-radius: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-box-modern:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(252, 206, 45, 0.15);
+            border-color: var(--primary-yellow);
+        }
+
+        /* CSS DAİRESEL GRAFİK (Magic Part) */
+        .circular-chart {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            /* Arka plan JS veya inline style ile dinamik conic-gradient olacak */
+            background: conic-gradient(var(--primary-yellow) var(--percent, 0%), #333 0); 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        /* Dairenin ortasını boşaltmak için */
+        .circular-chart::after {
+            content: '';
+            position: absolute;
+            width: 125px;
+            height: 125px;
+            background-color: #151515; /* Kart rengiyle uyumlu */
+            border-radius: 50%;
+        }
+
+        /* Daire içindeki yazılar */
+        .chart-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-number {
+            font-size: 38px;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1;
+            margin-top: 5px;
+        }
+
+        .stat-icon {
+            font-size: 24px;
+            color: var(--primary-yellow);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ccc;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        /* --- KARTLAR (Vision/Mission/Why Us) --- */
+        .about-card {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            height: 100%;
+            transition: all 0.4s ease;
+            color: #333;
+            border-bottom: 5px solid transparent; /* Hover'da renk gelecek */
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 5px solid var(--primary-yellow);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .about-card h3, .about-card h5 {
+            color: #000;
+            font-weight: 800;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .feature-icon {
+            font-size: 50px;
+            color: var(--primary-yellow);
+            margin-bottom: 15px;
+            /* İkon arkasına hafif gölge */
+            text-shadow: 2px 2px 0px #eee;
+        }
+
+        /* --- LOGO VE FOOTER --- */
+        .custom-logo {
+            text-decoration: none; 
+            display: flex; 
+            align-items: center;
+        }
+        .custom-logo i {
+            font-size: 42px; 
+            color: var(--primary-yellow); 
+            margin-right: 12px;
+        }
+        .logo-text {
+            line-height: 1; 
+            text-align: left;
+        }
+        .logo-main {
+            display: block; 
+            font-size: 26px; 
+            font-weight: 900; 
+            letter-spacing: 1px;
+            color: #fff;
+        }
+        .logo-sub {
+            display: block; 
+            font-size: 13px; 
+            font-weight: 700; 
+            color: var(--primary-yellow); 
+            letter-spacing: 3px; 
+            margin-left: 1px;
+        }
+        /* Footer Logo Main Rengi (Header'da Siyah Olmalı, Footer'da Beyaz) */
+        .header_section .logo-main { color: #2b2b2b; }
+        .footer_section .logo-main { color: #ffffff; }
+
+        /* Buton Stili */
+        .read_bt a {
+            background: var(--primary-yellow);
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .read_bt a:hover {
+            background: #fff;
+            color: #000;
+            box-shadow: 0 5px 15px rgba(252, 206, 45, 0.4);
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="header_section">
+        <div class="header_bg">
+            <div class="container">
+                <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                    
+                    <a class="custom-logo" href="index.html">
+                        <i class="fa fa-globe"></i>
+                        <div class="logo-text">
+                            <span class="logo-main">GLOBAL</span>
+                            <span class="logo-sub">VIZYON 🎓</span>
+                        </div>
+                    </a>
+
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav mr-auto">
+                            <li class="nav-item"><a class="nav-link" href="index.html">🏠 Anasayfa</a></li>
+                            <li class="nav-item active"><a class="nav-link" href="about.html">🏢 Hakkımızda</a></li>
+                            <li class="nav-item"><a class="nav-link" href="services.html">📚 Hizmetler</a></li>
+                            <li class="nav-item"><a class="nav-link" href="blog.html">📰 Blog</a></li>
+                            <li class="nav-item"><a class="nav-link" href="contact.html">📞 İletişim</a></li>
+                        </ul>
+                        <div class="call_section">
+                            <ul>
+                                <li><a href="#"><img src="images/fb-icon.png"></a></li>
+                                <li><a href="#"><img src="images/twitter-icon.png"></a></li>
+                                <li><a href="#"><img src="images/linkedin-icon.png"></a></li>
+                                <li><a href="#"><img src="images/instagram-icon.png"></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <div class="news_section layout_padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="news_taital" style="text-align: left;">Biz <span style="color: #fcce2d;">Kimiz?</span> 🌍</h1>
+                    <span class="date_text">🌟 2010'dan Beri Güvenle</span>
+                    <p class="lorem_text" style="text-align: justify;">
+                        Global Vizyon olarak amacımız, sadece öğrencileri bir okula yerleştirmek değil, onların kariyer hedeflerine en uygun yol haritasını çizmektir. 🗺️
+                        <br><br>
+                        Kurulduğumuz günden bu yana <strong>5000'den fazla</strong> öğrencinin yurtdışı eğitim hayalini gerçekleştirdik. İngiltere, Amerika, Kanada, Avustralya ve Avrupa'nın önde gelen eğitim kurumlarıyla yaptığımız resmi anlaşmalar sayesinde, öğrencilerimize en doğru bilgiyi ve en güvenilir hizmeti sunuyoruz. Geleceğinizi şansa bırakmayın, profesyonellere güvenin. 🤝
+                    </p>
+                    <div class="read_bt" style="text-align: left; margin-top: 30px;"><a href="contact.html">Bizimle Tanışın ☕</a></div>
+                </div>
+                <div class="col-md-6">
+                    <div class="about-img-wrapper">
+                        <img src="images/img-6.png" class="img-fluid" style="width:100%;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-section">
+        <div class="container">
+            <div class="row text-center">
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-box-modern">
+                        <div class="circular-chart" style="--percent: 100%">
+                            <div class="chart-content">
+                                <i class="fa fa-hourglass-half stat-icon"></i>
+                                <div class="stat-number" data-target="15">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-label">Yıllık Deneyim</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-box-modern">
+                        <div class="circular-chart" style="--percent: 100%">
+                            <div class="chart-content">
+                                <i class="fa fa-smile-o stat-icon"></i>
+                                <div class="stat-number" data-target="5000">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-label">Mutlu Öğrenci</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-box-modern">
+                        <div class="circular-chart" style="--percent: 85%">
+                            <div class="chart-content">
+                                <i class="fa fa-university stat-icon"></i>
+                                <div class="stat-number" data-target="300">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-label">Anlaşmalı Okul</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-box-modern">
+                        <div class="circular-chart" style="--percent: 98%">
+                            <div class="chart-content">
+                                <i class="fa fa-check-circle stat-icon"></i>
+                                <div class="stat-number" data-target="98" data-symbol="%">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-label">Vize Başarısı</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="services_section layout_padding" style="background-color: #f4f6f9;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="about-card">
+                        <i class="fa fa-eye feature-icon"></i>
+                        <h3>Vizyonumuz 🔭</h3>
+                        <p>Dünyanın her köşesindeki eğitim fırsatlarını Türk gençleri için ulaşılabilir kılarak, küresel vizyona sahip, donanımlı ve özgüvenli bireylerin yetişmesine katkı sağlamak.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="about-card">
+                        <i class="fa fa-rocket feature-icon"></i>
+                        <h3>Misyonumuz 🚀</h3>
+                        <p>Her öğrencinin yetenek ve hedeflerini analiz ederek, onlara en uygun akademik programı sunmak; başvuru, vize ve konaklama süreçlerinde kusursuz bir danışmanlık deneyimi yaşatmak.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="news_section layout_padding" style="background-color: #fff !important; padding-top: 80px;"> 
+        <div class="container">
+            <h1 class="services_taital" style="margin-bottom: 60px; color: #000 !important; text-align: center;">Neden <span style="color: #fcce2d;">Global Vizyon?</span> 🤔</h1>
+            <div class="row">
+                <div class="col-md-4 text-center mb-4">
+                    <div class="about-card">
+                        <i class="fa fa-university feature-icon" style="color: #333;"></i>
+                        <h5>Prestijli Okullar 🏛️</h5>
+                        <p>Sadece YÖK denkliği olan ve dünya sıralamalarında yer alan seçkin okullarla çalışıyoruz.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="about-card">
+                        <i class="fa fa-users feature-icon" style="color: #333;"></i>
+                        <h5>Uzman Kadro 👨‍💼</h5>
+                        <p>Danışmanlarımızın tamamı yurtdışında eğitim almış ve yaşamış tecrübeli isimlerden oluşur.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="about-card">
+                        <i class="fa fa-life-ring feature-icon" style="color: #333;"></i>
+                        <h5>7/24 Destek 🆘</h5>
+                        <p>Sadece kayıt aşamasında değil, gittiğiniz ülkede yaşayabileceğiniz acil durumlarda da yanınızdayız.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer_section layout_padding" style="background-color: #2b2b2b; color: #bbb;">
+        <div class="container">
+            <div class="subscribe_container" style="background-color: #1a1a1a; padding: 30px; border-radius: 10px; margin-bottom: 40px; border-left: 5px solid #fcce2d;">
+                <h3 style="color: #fff; display:inline-block; margin-right: 20px;">📩 Bültenimize Abone Olun</h3>
+                <input type="text" class="email_text" placeholder="E-posta Adresiniz" style="width: 40%; display:inline-block;">
+                <div class="subscribe_bt" style="float: right;"><a href="#">GÖNDER 🚀</a></div>
+            </div>
+
+            <div class="footer_section_2">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6">
+                        <h4 class="information_text" style="color: #fff;">📞 İletişim</h4>
+                        <div class="call_text"><a href="#" style="color:#bbb;">+90 262 303 00 00</a></div>
+                        <div class="call_text"><a href="#" style="color:#bbb;">info@globalvizyon.com</a></div>
+                        <div class="call_text"><span style="color:#bbb;">📍 KOÜ Teknoloji Fak. İzmit</span></div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h4 class="information_text" style="color: #fff;">⚡ Hızlı Menü</h4>
+                        <div class="footer_menu">
+                            <ul>
+                                <li><a href="index.html" style="color:#bbb;">Anasayfa</a></li>
+                                <li><a href="about.html" style="color:#bbb;">Hakkımızda</a></li>
+                                <li><a href="services.html" style="color:#bbb;">Hizmetler</a></li>
+                                <li><a href="contact.html" style="color:#bbb;">İletişim</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-6">
+                         <div class="footer_logo" style="margin-top: 20px;">
+                            <a class="custom-logo" href="index.html">
+                                <i class="fa fa-globe"></i>
+                                <div class="logo-text">
+                                    <span class="logo-main">GLOBAL</span>
+                                    <span class="logo-sub">VIZYON 🎓</span>
+                                </div>
+                            </a>
+                            <p style="color: #bbb; font-size: 13px; margin-top: 20px; line-height: 1.5;">
+                                Dünyaya açılan kapınız. Geleceğinizi profesyonellerle planlayın.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="copyright_section" style="background-color: #111;">
+        <div class="container">
+            <p class="copyright_text" style="color:#666;">© 2025 Tüm Hakları Saklıdır. Global Vizyon. 🌟</p>
+        </div>
+    </div>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-3.0.0.min.js"></script>
+    <script src="js/plugin.js"></script>
+    <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+    <script src="js/custom.js"></script>
+    <script src="js/owl.carousel.js"></script>
+    <script src="https:cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 50; // Animasyon hızı (ne kadar düşükse o kadar hızlı)
+
+            // Intersection Observer: Kullanıcı o bölüme gelince saymayı başlatır
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = +counter.getAttribute('data-target');
+                        const symbol = counter.getAttribute('data-symbol') || '+';
+                        
+                        const updateCount = () => {
+                            // Mevcut sayıyı al (sembolleri temizle)
+                            const currentText = counter.innerText.replace('%','').replace('+','');
+                            const count = +currentText;
+                            
+                            // Artış miktarı
+                            const inc = target / speed;
+
+                            if (count < target) {
+                                counter.innerText = Math.ceil(count + inc);
+                                setTimeout(updateCount, 30);
+                            } else {
+                                // Bittiğinde
+                                if(symbol === '%') {
+                                    counter.innerText = "%" + target;
+                                } else {
+                                    counter.innerText = target + symbol;
+                                }
+                            }
+                        };
+                        updateCount();
+                        observer.unobserve(counter); // Bir kere çalışınca takibi bırak
+                    }
+                });
+            }, { threshold: 0.5 }); // %50 görünür olunca başla
+
+            counters.forEach(counter => {
+                observer.observe(counter);
+            });
+        });
+    </script>
+</body>
+</html>

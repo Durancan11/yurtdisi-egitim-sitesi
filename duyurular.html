@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Duyurular - Global Vizyon</title>
+    
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gv-yellow: #fcce2d; /* Global Vizyon Sarısı */
+            --gv-dark: #1a1a1a;
+            --gv-text: #444;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f8f9fa;
+            color: var(--gv-text);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, .btn { font-family: 'Montserrat', sans-serif; }
+
+        /* --- 1. TOP BAR --- */
+        .top-bar {
+            background-color: #111;
+            color: #fff;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+        .social-icons a {
+            color: #fff;
+            margin-left: 15px;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        .social-icons a:hover { color: var(--gv-yellow); transform: scale(1.2); display:inline-block; }
+        .top-contact i { color: var(--gv-yellow); margin-right: 5px; }
+
+        /* --- 2. HEADER & LOGO --- */
+        .header-area {
+            background: #fff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .gv-logo-container { display: flex; align-items: center; text-decoration: none !important; }
+        .gv-icon-circle {
+            width: 45px; height: 45px; background-color: var(--gv-yellow);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 10px;
+        }
+        .gv-icon-circle i { color: #fff; font-size: 24px; }
+
+        .gv-text-group { display: flex; flex-direction: column; line-height: 1; }
+        .gv-text-global { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 24px; color: #222; letter-spacing: -1px; text-transform: uppercase; }
+        .gv-text-vizyon { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; color: var(--gv-yellow); letter-spacing: 2px; text-transform: uppercase; }
+        .gv-cap-icon { font-size: 12px; color: #333; margin-left: 2px; }
+
+        /* BUTON TASARIMI */
+        .btn-consult {
+            background: var(--gv-yellow); color: #000; font-weight: 800; border-radius: 5px;
+            padding: 10px 25px; text-transform: uppercase; font-size: 12px; border: none; transition: 0.3s;
+            text-decoration: none; display: inline-block;
+        }
+        .btn-consult:hover { background: #e6bc29; box-shadow: 0 5px 15px rgba(252, 206, 45, 0.4); color: #000; text-decoration: none; }
+
+        /* --- MANŞET & GRID --- */
+        .featured-section { padding: 50px 0 40px; }
+        .featured-card {
+            background: #fff; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08); display: flex; flex-wrap: wrap; border: 1px solid #eee;
+        }
+        .featured-img-col {
+            flex: 1 1 50%; min-height: 400px;
+            background: url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            position: relative;
+        }
+        .featured-badge {
+            position: absolute; top: 30px; left: 30px; background: var(--gv-yellow);
+            color: #000; padding: 8px 16px; font-weight: 800; text-transform: uppercase; font-size: 12px;
+        }
+        .featured-content { flex: 1 1 50%; padding: 60px; display: flex; flex-direction: column; justify-content: center; }
+        .featured-date { color: #aaa; font-size: 13px; font-weight: 600; margin-bottom: 15px; display: block; text-transform: uppercase; }
+        .featured-title { font-size: 36px; font-weight: 800; color: var(--gv-dark); margin-bottom: 25px; line-height: 1.2; }
+        
+        .section-title { font-weight: 800; margin-bottom: 40px; color: var(--gv-dark); border-left: 5px solid var(--gv-yellow); padding-left: 15px; }
+
+        .news-grid { padding-bottom: 80px; }
+        .news-card {
+            background: #fff; border-radius: 8px; overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03); transition: all 0.3s ease; height: 100%; border: 1px solid #f0f0f0; margin-bottom: 30px;
+        }
+        .news-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); border-color: var(--gv-yellow); }
+        .card-img-wrap { height: 220px; overflow: hidden; position: relative; }
+        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .news-card:hover .card-img-wrap img { transform: scale(1.1); }
+        .card-country-badge { position: absolute; top: 15px; right: 15px; background: rgba(26, 26, 26, 0.9); color: #fff; padding: 5px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+        .news-body { padding: 25px; }
+        .news-title { font-size: 18px; font-weight: 700; margin-bottom: 15px; color: var(--gv-dark); }
+        .read-link { 
+            color: var(--gv-dark); font-weight: 700; font-size: 13px; text-transform: uppercase; 
+            text-decoration: none; border-bottom: 2px solid var(--gv-yellow); cursor: pointer;
+        }
+
+        /* Partner Slider */
+        .partner-slider { background: #fff; padding: 60px 0; border-top: 1px solid #eaeaea; }
+        .slider-container { width: 100%; overflow: hidden; position: relative; }
+        .slide-track { display: flex; width: calc(200px * 16); animation: scroll 30s linear infinite; }
+        .slide { width: 200px; padding: 0 20px; display: flex; align-items: center; justify-content: center; }
+        .slide img { width: 100%; filter: grayscale(100%); opacity: 0.6; transition: all 0.3s; }
+        .slide img:hover { filter: grayscale(0%); opacity: 1; }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-200px * 8)); } }
+
+        /* Footer */
+        .footer-premium { background: #111; color: #fff; padding: 70px 0 30px; }
+        .footer-heading { color: var(--gv-yellow); font-size: 16px; margin-bottom: 25px; text-transform: uppercase; font-weight: 700; }
+        .footer-links ul { list-style: none; padding: 0; }
+        .footer-links ul li a { color: #999; text-decoration: none; transition: 0.3s; font-size: 14px; display: block; margin-bottom: 10px;}
+        .footer-links ul li a:hover { color: #fff; padding-left: 5px; }
+        .footer-logo-container .gv-text-global { color: #fff; }
+        .footer-logo-container .gv-cap-icon { color: #ccc; }
+
+        @media (max-width: 991px) {
+            .btn-consult { margin: 20px 0; display: block; width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-md-left text-center">
+                    <span class="top-contact"><i class="fas fa-phone-alt"></i> 0212 123 45 67</span>
+                    <span class="top-contact ml-3"><i class="fas fa-envelope"></i> info@globalvizyon.com</span>
+                </div>
+                <div class="col-md-6 text-md-right text-center">
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg header-area">
+        <div class="container">
+            <a class="gv-logo-container" href="index.html">
+                <div class="gv-icon-circle"><i class="fas fa-globe-americas"></i></div>
+                <div class="gv-text-group">
+                    <span class="gv-text-global">GLOBAL</span>
+                    <span class="gv-text-vizyon">VİZYON <i class="fas fa-graduation-cap gv-cap-icon"></i></span>
+                </div>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span class="fas fa-bars" style="color: #333; font-size: 24px;"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="mr-auto"></div>
+                <a href="contact.html" class="btn btn-consult">Bize Ulaşın</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="featured-section">
+        <div class="container">
+            <h2 class="section-title">HAFTANIN FIRSATI</h2>
+            <div class="featured-card">
+                <div class="featured-img-col">
+                    <div class="featured-badge">Sıcak Fırsat 🔥</div>
+                </div>
+                <div class="featured-content">
+                    <span class="featured-date"><i class="far fa-clock"></i> 30 Mayıs 2025'e Kadar</span>
+                    <h3 class="featured-title">İngiltere Yaz Okullarında Dev İndirim</h3>
+                    <p style="color:#666; line-height:1.6; margin-bottom:30px;">
+                        Kaplan International ve Kings Education işbirliği ile Londra, Oxford ve Cambridge merkezlerimizde bu yaza özel %30 erken kayıt indirimi başladı.
+                    </p>
+                    <a href="#" class="btn btn-consult" style="margin:0; align-self:flex-start;" data-toggle="modal" data-target="#modalFeatured">Detayları İncele</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="news-grid">
+        <div class="container">
+            <h2 class="section-title">TÜM DUYURULAR</h2>
+            <div class="row" id="news-container">
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card">
+                        <div class="card-img-wrap">
+                            <span class="card-country-badge">ABD 🇺🇸</span>
+                            <img src="https://images.unsplash.com/photo-1485738422979-f5c462d49f74?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="ABD Work and Travel">
+                        </div>
+                        <div class="news-body">
+                            <h4 class="news-title">2026 WAT Kayıtları</h4>
+                            <p style="font-size:14px; color:#666;">Amerika hayallerinizi ertelemeyin. En iyi iş pozisyonları ve cankurtaranlık görevleri için erken kayıt avantajı.</p>
+                            <a class="read-link" data-toggle="modal" data-target="#modalABD">İncele <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card">
+                        <div class="card-img-wrap">
+                            <span class="card-country-badge">Almanya 🇩🇪</span>
+                            <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Almanya Üniversite">
+                        </div>
+                        <div class="news-body">
+                            <h4 class="news-title">Şartlı Kabul Başvuruları</h4>
+                            <p style="font-size:14px; color:#666;">Mühendislik ve Mimarlık bölümleri için Almanya devlet üniversitelerine başvuru süreci 15 Temmuz'a uzatıldı.</p>
+                            <a class="read-link" data-toggle="modal" data-target="#modalAlmanya">İncele <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card">
+                        <div class="card-img-wrap">
+                            <span class="card-country-badge">Kanada 🇨🇦</span>
+                            <img src="https://images.unsplash.com/photo-1517935706615-2717063c2225?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Kanada ILAC">
+                        </div>
+                        <div class="news-body">
+                            <h4 class="news-title">ILAC Toronto Kampanyası</h4>
+                            <p style="font-size:14px; color:#666;">Kanada'nın en büyük dil okulu ILAC'ta TL sabitleme kampanyası. Vize reddinde %100 iade garantisi.</p>
+                            <a class="read-link" data-toggle="modal" data-target="#modalKanada">İncele <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card">
+                        <div class="card-img-wrap">
+                            <span class="card-country-badge">İrlanda 🇮🇪</span>
+                            <img src="https://images.unsplash.com/photo-1549918864-48ac978761a4?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Ireland Dublin">
+                        </div>
+                        <div class="news-body">
+                            <h4 class="news-title">Dublin Work & Study</h4>
+                            <p style="font-size:14px; color:#666;">25 hafta dil eğitimi alana 1 yıl yasal çalışma izni. Dublin'de hem İngilizce öğren hem para kazan.</p>
+                            <a class="read-link" data-toggle="modal" data-target="#modalIrlanda">İncele <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card">
+                        <div class="card-img-wrap">
+                            <span class="card-country-badge">Malta 🇲🇹</span>
+                            <img src="https://images.unsplash.com/photo-1520483601560-389dff434fdf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Malta Yaz Okulu">
+                        </div>
+                        <div class="news-body">
+                            <h4 class="news-title">Akdeniz'de Yaz Okulu</h4>
+                            <p style="font-size:14px; color:#666;">3 ay eğitim alana 1 ay konaklama bizden. Malta'nın tatil cenneti St. Julians'ta eğitime katılın.</p>
+                            <a class="read-link" data-toggle="modal" data-target="#modalMalta">İncele <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card">
+                        <div class="card-img-wrap">
+                            <span class="card-country-badge">Polonya 🇵🇱</span>
+                            <img src="https://images.unsplash.com/photo-1519197924294-4ba991a11128?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Polonya Üniversite">
+                        </div>
+                        <div class="news-body">
+                            <h4 class="news-title">Sınavsız Üniversite</h4>
+                            <p style="font-size:14px; color:#666;">YÖK denkliği olan Polonya üniversitelerinde sınavsız lisans tamamlama ve 3500€'dan başlayan fiyatlar.</p>
+                            <a class="read-link" data-toggle="modal" data-target="#modalPolonya">İncele <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="partner-slider">
+        <div class="container">
+            <h5 style="text-align:center; margin-bottom:40px; color:#ccc; letter-spacing:2px; font-size:14px;">GLOBAL EĞİTİM PARTNERLERİMİZ</h5>
+            <div class="slider-container">
+                <div class="slide-track">
+                    <div class="slide"><img src="https://placehold.co/180x80/fff/333?text=KAPLAN+INT" alt="Kaplan"></div>
+                    <div class="slide"><img src="https://placehold.co/180x80/fff/333?text=Kings+Edu" alt="Kings"></div>
+                    <div class="slide"><img src="https://placehold.co/180x80/fff/333?text=ILAC+Canada" alt="ILAC"></div>
+                    <div class="slide"><img src="https://placehold.co/180x80/fff/333?text=St+Giles" alt="St Giles"></div>
+                    <div class="slide"><img src="https://placehold.co/180x80/fff/333?text=NAVITAS" alt="Navitas"></div>
+                    <div class="slide"><img src="https://placehold.co/180x80/fff/333?text=EC+English" alt="EC"></div>
+                    <div class="slide"><img src="https://placehold.co/180x80/fff/333?text=ELS" alt="ELS"></div>
+                    <div class="slide"><img src="https://placehold.co/180x80/fff/333?text=Oxford" alt="Oxford"></div>
+                    <div class="slide"><img src="https://placehold.co/180x80/fff/333?text=KAPLAN+INT" alt="Kaplan"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <a class="gv-logo-container footer-logo-container" href="index.html" style="margin-bottom:20px;">
+                        <div class="gv-icon-circle"><i class="fas fa-globe-americas"></i></div>
+                        <div class="gv-text-group">
+                            <span class="gv-text-global">GLOBAL</span>
+                            <span class="gv-text-vizyon">VİZYON <i class="fas fa-graduation-cap gv-cap-icon"></i></span>
+                        </div>
+                    </a>
+                    <p style="color: #888; font-size: 14px; line-height: 1.8;">
+                        25 yıllık tecrübemizle binlerce öğrenciyi hayallerindeki üniversite ve dil okullarına ulaştırdık.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4 offset-lg-1">
+                    <h5 class="footer-heading">Hızlı Erişim</h5>
+                    <div class="footer-links">
+                        <ul>
+                            <li><a href="index.html">Anasayfa</a></li>
+                            <li><a href="index.html">Hakkımızda</a></li>
+                            <li><a href="duyurular.html">Duyurular</a></li>
+                            <li><a href="contact.html">İletişim</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-heading">Programlar</h5>
+                    <div class="footer-links">
+                        <ul>
+                            <li><a href="#">Dil Okulları</a></li>
+                            <li><a href="#">Yaz Okulları</a></li>
+                            <li><a href="#">Üniversite</a></li>
+                            <li><a href="#">Master</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-heading">Bize Ulaşın</h5>
+                    <div style="color:#bbb; font-size:14px;">
+                        <p><i class="fas fa-map-marker-alt" style="color:var(--gv-yellow); margin-right:10px;"></i> Halaskargazi Cad. Şişli</p>
+                        <p><i class="fas fa-phone" style="color:var(--gv-yellow); margin-right:10px;"></i> 0212 123 45 67</p>
+                        <p><i class="fas fa-envelope" style="color:var(--gv-yellow); margin-right:10px;"></i> info@globalvizyon.com</p>
+                    </div>
+                </div>
+            </div>
+            <hr style="border-color: #333; margin-top: 40px;">
+            <div class="text-center" style="color: #666; font-size: 12px;">
+                &copy; 2025 Global Vizyon Yurtdışı Eğitim Danışmanlığı. Tüm Hakları Saklıdır.
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="dynamicNewsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="dynamicNewsTitle">Duyuru</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <img id="dynamicNewsImg" src="" style="width:100%; border-radius:5px; margin-bottom:15px;">
+                    <p id="dynamicNewsContent"></p>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalFeatured" tabindex="-1"><div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">İngiltere Yaz Okulu İndirimi</h5><button type="button" class="close" data-dismiss="modal">&times;</button></div><div class="modal-body"><p>Global Vizyon öğrencilerine özel %30 erken kayıt indirimi. Londra, Oxford, Cambridge ve Bournemouth merkezlerimizde geçerlidir. Konaklama ve uçak bileti dahil paket programlarımız için ofisimizle iletişime geçiniz.</p></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button></div></div></div></div>
+    <div class="modal fade" id="modalABD" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Work & Travel 2026</h5><button type="button" class="close" data-dismiss="modal">&times;</button></div><div class="modal-body"><p>Amerika'da hem çalışıp hem gezmek isteyen öğrenciler için 2026 sezonu açıldı. Erken kayıtta 300$ indirim fırsatını kaçırmayın. Cankurtaran, garson ve eğlence parkı görevlisi pozisyonları mevcut.</p></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button></div></div></div></div>
+    <div class="modal fade" id="modalAlmanya" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Almanya Şartlı Kabul</h5><button type="button" class="close" data-dismiss="modal">&times;</button></div><div class="modal-body"><p>Almanca bilmeseniz bile üniversiteden kabul alabilirsiniz! Üniversite bünyesindeki dil kursunu tamamladıktan sonra lisans eğitiminize başlayabilirsiniz. Detaylar için danışmanlarımızla görüşün.</p></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button></div></div></div></div>
+    <div class="modal fade" id="modalKanada" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Kanada Dil Okulu Kampanyası</h5><button type="button" class="close" data-dismiss="modal">&times;</button></div><div class="modal-body"><p>Kanada'nın en prestijli okulu ILAC'ta TL ile ödeme avantajı. Vize reddi durumunda kesintisiz ücret iadesi garantisi veriyoruz.</p></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button></div></div></div></div>
+    <div class="modal fade" id="modalIrlanda" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">İrlanda Work and Study</h5><button type="button" class="close" data-dismiss="modal">&times;</button></div><div class="modal-body"><p>Dublin'de 25 hafta dil eğitimi alın, yasal olarak part-time çalışma iznine sahip olun. Hem İngilizcenizi geliştirin hem de yaşam masraflarınızı çıkarın.</p></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button></div></div></div></div>
+    <div class="modal fade" id="modalMalta" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Malta Yaz Paketi</h5><button type="button" class="close" data-dismiss="modal">&times;</button></div><div class="modal-body"><p>3 Ay Eğitim + Konaklama + Uçak Bileti dahil paket programlarımızda 4 hafta konaklama bizden hediye. St. Julians'ın merkezinde unutulmaz bir yaz.</p></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button></div></div></div></div>
+    <div class="modal fade" id="modalPolonya" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Polonya Sınavsız Üniversite</h5><button type="button" class="close" data-dismiss="modal">&times;</button></div><div class="modal-body"><p>Lise diplomanızla Polonya üniversitelerine sınavsız kayıt olabilirsiniz. YÖK denkliği bulunan üniversitelerde İngilizce tıp, mühendislik ve psikoloji bölümleri.</p></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button></div></div></div></div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const newsContainer = document.getElementById('news-container');
+            // 'globalVizyonNews' varsa çeker yoksa boş array
+            const storedNews = JSON.parse(localStorage.getItem('globalVizyonNews')) || [];
+
+            storedNews.reverse().forEach(news => {
+                const safeTitle = news.title.replace(/'/g, "\\'");
+                const safeContent = news.content.replace(/'/g, "\\'");
+                
+                const html = `
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card" style="border-top: 3px solid #fcce2d;">
+                        <div class="card-img-wrap">
+                            <span class="card-country-badge">${news.tag || 'Yeni'} 🆕</span>
+                            <img src="${news.image}" alt="${news.title}">
+                        </div>
+                        <div class="news-body">
+                            <h4 class="news-title">${news.title}</h4>
+                            <p style="font-size:14px; color:#666;">${news.desc}</p>
+                            <a class="read-link" 
+                               data-toggle="modal" 
+                               data-target="#dynamicNewsModal"
+                               onclick="showDynamicNews('${safeTitle}', '${news.image}', '${safeContent}')">
+                               İncele <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                `;
+                
+                newsContainer.insertAdjacentHTML('afterbegin', html);
+            });
+        });
+
+        function showDynamicNews(title, img, content) {
+            document.getElementById('dynamicNewsTitle').innerText = title;
+            document.getElementById('dynamicNewsImg').src = img;
+            document.getElementById('dynamicNewsContent').innerText = content;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Global Vizyon - Yurtdışı Eğitim Danışmanlığı 🌍✈️</title>
+    
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.0.0-beta.2.4/assets/owl.carousel.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="images/fevicon.png" type="image/gif" />
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Poppins:400,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.css" media="screen">
+
+    <style>
+        /* CSS AYARLARI (Mevcut stiller korundu) */
+        body { font-size: 17px !important; color: #333; }
+        p { font-size: 18px !important; line-height: 1.7 !important; }
+        h1.banner_taital { font-size: 64px !important; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .services_taital { font-size: 48px !important; }
+        .modal-body p, .modal-body li { font-size: 17px !important; }
+        body.modal-open { padding-right: 0 !important; overflow-y: scroll !important; }
+        .chart-container { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 5px 25px rgba(0,0,0,0.1); }
+        .modal-box-bordered { border: 2px solid #ddd; border-radius: 12px; padding: 20px; height: 100%; background: #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .country-badge { font-weight: bold; color: #444; display: block; margin-bottom: 8px; border-left: 5px solid #fcce2d; padding-left: 10px; font-size: 16px; background: #f9f9f9; padding-top: 5px; padding-bottom: 5px; }
+        
+        .logo-text-wrapper { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; line-height: 1; }
+        .logo-main-text { display: block; font-size: 28px; font-weight: 900; color: #2b2b2b; letter-spacing: -1px; margin: 0; padding: 0; }
+        .logo-sub-text { display: block; font-size: 14px; font-weight: 700; color: #fcce2d; letter-spacing: 3px; margin: 0; padding: 0; }
+        .social-icons-list { list-style: none; padding: 0; margin: 0; display: flex; align-items: center; }
+        .social-icons-list li { margin-left: 15px; }
+        .social-icons-list a i { font-size: 22px; color: #333; transition: all 0.3s ease; }
+        .social-icons-list a:hover i { color: #fcce2d; transform: scale(1.2); }
+        .footer_section .logo-main-text { color: #fff !important; }
+        .university-box { background-color: #2b2b2b; border-radius: 15px; padding: 20px; height: 160px; display: flex; align-items: center; justify-content: center; border: 1px solid #444; transition: all 0.3s ease; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .university-box img { max-width: 90%; max-height: 90%; object-fit: contain; filter: grayscale(100%) brightness(1.2); opacity: 0.7; transition: all 0.3s ease; }
+        .university-box:hover { transform: translateY(-7px); border-color: #fcce2d; background-color: #333; }
+        .university-box:hover img { filter: grayscale(0%); opacity: 1; transform: scale(1.1); }
+        
+        /* DUYURU KARTLARI İÇİN YENİ STİL */
+        .announcement-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            height: 100%;
+            margin-bottom: 30px;
+            border: 1px solid #eee;
+        }
+        .announcement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: #fcce2d;
+        }
+        .announcement-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        .announcement-body {
+            padding: 20px;
+        }
+        .ann-tag {
+            background: #fcce2d;
+            color: #000;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .ann-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .ann-desc {
+            font-size: 14px !important;
+            color: #666;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header_section">
+        <div class="header_bg">
+            <div class="container">
+                <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                    <a class="logo" href="index.html" style="text-decoration: none; display: flex; align-items: center;">
+                        <i class="fa fa-globe" style="font-size: 48px; color: #fcce2d; margin-right: 15px;"></i>
+                        <div class="logo-text-wrapper"><span class="logo-main-text">GLOBAL</span><span class="logo-sub-text">VIZYON 🎓</span></div>
+                    </a>
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"><span class="navbar-toggler-icon"></span></button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav mr-auto">
+                            <li class="nav-item active"><a class="nav-link" href="index.html">🏠 Anasayfa</a></li>
+                            <li class="nav-item"><a class="nav-link" href="about.html">🏢 Hakkımızda</a></li>
+                            <li class="nav-item"><a class="nav-link" href="services.html">📚 Hizmetler</a></li>
+                            <li class="nav-item"><a class="nav-link" href="blog.html">📰 Blog</a></li>
+                            <li class="nav-item"><a class="nav-link" href="contact.html">📞 İletişim</a></li>
+                        </ul>
+                        <div class="call_section">
+                            <ul class="social-icons-list">
+                                <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+                                <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+                                <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
+                                <li><a href="#"><i class="fa fa-instagram"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <div class="banner_section layout_padding" style="position: relative; z-index: 1;">
+        <div id="my_slider" class="carousel slide" data-ride="carousel" data-interval="5000">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="container">
+                        <div class="banner_taital_main">
+                            <div class="row align-items-center">
+                                <div class="col-md-7">
+                                    <h1 class="banner_taital">Geleceğinizi <br>🚀 <span style="color: #fcce2d;">Yurtdışında</span> 🌍<br> Şekillendirin</h1>
+                                    <p class="banner_text">Sınırları aşmak isteyenler için buradayız! Dünyanın en prestijli üniversiteleri ve dil okulları için profesyonel danışmanlık hizmeti alın. 🎓✨</p>
+                                    <div class="btn_main" style="position: relative; z-index: 9999;">
+                                        <div class="about_bt active" style="margin-right: 15px;"><a href="about.html" style="cursor: pointer; position: relative; z-index: 9999;">🧐 Bizi Tanıyın</a></div>
+                                        <div class="quote_bt"><a href="contact.html" style="cursor: pointer; position: relative; z-index: 9999;">📝 Teklif Alın</a></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-5"><div class="image_1"><img src="images/img-1.png" style="max-width: 100%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="services_section layout_padding">
+        <div class="container">
+            <h1 class="services_taital" style="padding-top: 30px;">🎓 <span style="color: #fcce2d">Eğitim</span> Hizmetlerimiz 📚</h1>
+            <p class="services_text" style="text-align: center;">Hayalinizdeki eğitimi seçin, program detaylarını ve kabul şartlarını hemen inceleyin. 👇</p>
+            
+            <div class="services_section_2">
+                <div class="row" id="services-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="announcements_section layout_padding" style="background-color: #f8f9fa;">
+        <div class="container">
+            <h1 class="services_taital">📢 Güncel <span style="color: #fcce2d">Duyurular</span></h1>
+            <p class="news_text" style="text-align: center;">Eğitim dünyasındaki son gelişmeler ve sıcak fırsatlar! 🔥</p>
+            <div class="row" id="announcement-list">
+                </div>
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <div class="read_bt" style="margin-top: 30px;"><a href="duyurular.html">🗄️ Tüm Duyurular (Arşiv)</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact_section layout_padding"><div class="container-fluid"><div class="row"><div class="col-md-12" style="padding: 60px;"><div class="mail_section"><h1 class="contact_taital" style="color: #fff; text-align: center; margin-bottom: 50px;">🤝 Partner <span style="color: #fcce2d;">Üniversiteler</span> 🏛️</h1><div class="row"><div class="col-md-2 col-6 mb-4"><div class="university-box"><img src="images/harvard.png" alt="Harvard"></div></div><div class="col-md-2 col-6 mb-4"><div class="university-box"><img src="images/oxford.png" alt="Oxford"></div></div><div class="col-md-2 col-6 mb-4"><div class="university-box"><img src="images/cambridge.png" alt="Cambridge"></div></div><div class="col-md-2 col-6 mb-4"><div class="university-box"><img src="images/mit.png" alt="MIT"></div></div><div class="col-md-2 col-6 mb-4"><div class="university-box"><img src="images/stanford.png" alt="Stanford"></div></div><div class="col-md-2 col-6 mb-4"><div class="university-box"><img src="images/toronto.png" alt="Toronto"></div></div></div></div></div></div></div></div>
+    
+    <div class="footer_section layout_padding" style="background-color: #2b2b2b; color: #bbb;"><div class="container"><div class="subscribe_container" style="background-color: #1a1a1a; padding: 30px; border-radius: 10px; margin-bottom: 40px; border-left: 5px solid #fcce2d;"><h3 style="color: #fff; display:inline-block; margin-right: 20px;">📩 Bültenimize Abone Olun</h3><input type="text" class="email_text" placeholder="E-posta Adresiniz" style="width: 40%; display:inline-block;"><div class="subscribe_bt" style="float: right;"><a href="#">GÖNDER 🚀</a></div></div><div class="footer_section_2"><div class="row"><div class="col-lg-3 col-md-6"><h4 class="information_text" style="color: #fff;">📞 İletişim</h4><div class="call_text"><a href="#" style="color:#bbb;">+90 262 303 00 00</a></div><div class="call_text"><a href="#" style="color:#bbb;">info@globalvizyon.com</a></div></div><div class="col-lg-3 col-md-6"><h4 class="information_text" style="color: #fff;">⚡ Hızlı Menü</h4><div class="footer_menu"><ul><li><a href="index.html" style="color:#bbb;">Anasayfa</a></li><li><a href="about.html" style="color:#bbb;">Hakkımızda</a></li></ul></div></div><div class="col-lg-3 col-md-6"><div class="footer_logo"><a href="index.html" style="text-decoration: none; display: flex; align-items: center;"><i class="fa fa-globe" style="font-size: 40px; color: #fcce2d; margin-right: 15px;"></i><div class="logo-text-wrapper"><span class="logo-main-text" style="color: #fff;">GLOBAL</span><span class="logo-sub-text">VIZYON 🎓</span></div></a></div></div></div></div></div></div>
+    <div class="copyright_section" style="background-color: #111;"><div class="container"><p class="copyright_text" style="color:#666;">© 2025 Tüm Hakları Saklıdır. Global Vizyon. 🌟</p></div></div>
+
+    <div class="modal fade" id="dynamicServiceModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header bg-warning"><h5 class="modal-title font-weight-bold" id="serviceModalTitle"></h5><button type="button" class="close" data-dismiss="modal">&times;</button></div><div class="modal-body"><img id="serviceModalImg" src="" class="img-fluid mb-3" style="border-radius:10px;"><p id="serviceModalDesc"></p></div><div class="modal-footer"><a href="contact.html" class="btn btn-primary">Bilgi Al</a><button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button></div></div></div></div>
+    
+    <div class="modal fade" id="dynamicAnnouncementModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header bg-warning"><h5 class="modal-title font-weight-bold" id="dynamicModalTitle"></h5><button type="button" class="close" data-dismiss="modal">&times;</button></div><div class="modal-body"><img id="dynamicModalImg" src="" class="img-fluid mb-3" style="border-radius:10px; display:none;"><p id="dynamicModalBody"></p></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button></div></div></div></div>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // --- HİZMETLERİ YÜKLEME ---
+        document.addEventListener("DOMContentLoaded", function() {
+            const container = document.getElementById('services-container');
+            let services = JSON.parse(localStorage.getItem('globalVizyonServices'));
+
+            // Eğer LocalStorage boşsa, varsayılan verileri yükle
+            if (!services || services.length === 0) {
+                services = [
+                    { id: 1, title: '🗣️ Dil Okulları', desc: 'Program Detayları & Fiyatlar 🔍', image: 'images/img-2.png' },
+                    { id: 2, title: '🎓 Üniversite Eğitimi', desc: 'Bölümler & Kabul Şartları 🏛️', image: 'images/img-3.png' },
+                    { id: 3, title: '✈️ Vize Danışmanlığı', desc: 'Gerekli Evraklar & Süreç 🛂', image: 'images/img-4.png' },
+                    { id: 4, title: '🎒 Work & Travel', desc: 'Başvuru Şartları & Tarihler 📅', image: 'images/img-5.png' }
+                ];
+                localStorage.setItem('globalVizyonServices', JSON.stringify(services));
+            }
+
+            services.forEach(item => {
+                const html = `
+                <div class="col-md-6 mb-4">
+                    <div class="image_main" style="cursor: pointer;" onclick="showServiceModal('${item.title}', '${item.image}', '${item.desc}')">
+                        <img src="${item.image}" class="image_8" style="width:100%; height:250px; object-fit:cover;">
+                        <div class="text_main">
+                            <div class="seemore_text">${item.title}</div>
+                            <div style="color: #fff; font-size: 16px; margin-top: 5px; font-weight:bold;">${item.desc}</div>
+                        </div>
+                    </div>
+                </div>`;
+                container.insertAdjacentHTML('beforeend', html);
+            });
+
+            // --- DUYURULARI YÜKLEME (GÜNCELLENDİ) ---
+            const announcementList = document.getElementById('announcement-list');
+            
+            // Hem eski 'globalVizyonAnnouncements' hem yeni 'globalVizyonNews' anahtarını kontrol ediyoruz
+            let storedAnnouncements = JSON.parse(localStorage.getItem('globalVizyonNews')) || JSON.parse(localStorage.getItem('globalVizyonAnnouncements'));
+
+            // Eğer hiç veri yoksa (ilk açılış), varsayılanları yükleyelim
+            if (!storedAnnouncements || storedAnnouncements.length === 0) {
+                storedAnnouncements = [
+                    { id: 101, title: '2026 WAT Kayıtları', tag: 'ABD', content: 'Amerika hayallerinizi ertelemeyin. En iyi iş pozisyonları ve cankurtaranlık görevleri için erken kayıt avantajı.', image: 'https://images.unsplash.com/photo-1485738422979-f5c462d49f74?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80' },
+                    { id: 102, title: 'Almanya Şartlı Kabul', tag: 'Almanya', content: 'Mühendislik ve Mimarlık bölümleri için Almanya devlet üniversitelerine başvuru süreci 15 Temmuz\'a uzatıldı.', image: 'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80' },
+                    { id: 103, title: 'ILAC Toronto Kampanyası', tag: 'Kanada', content: 'Kanada\'nın en büyük dil okulu ILAC\'ta TL sabitleme kampanyası. Vize reddinde %100 iade garantisi.', image: 'https://images.unsplash.com/photo-1517935706615-2717063c2225?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80' }
+                ];
+                // Hemen localStorage'a da kaydedelim ki senkronize olsun
+                localStorage.setItem('globalVizyonNews', JSON.stringify(storedAnnouncements));
+            }
+
+            // Sadece ilk 3 duyuruyu gösterelim (Anasayfa olduğu için)
+            const latestAnnouncements = storedAnnouncements.reverse().slice(0, 3);
+
+            latestAnnouncements.forEach(item => {
+                // Tırnak işaretlerini kaçış karakteriyle düzeltiyoruz (Hata olmaması için)
+                const safeTitle = item.title.replace(/'/g, "\\'");
+                const safeContent = item.content.replace(/'/g, "\\'");
+                const safeImage = item.image || 'images/img-2.png'; // Resim yoksa varsayılan resim
+
+                const html = `
+                <div class="col-md-4">
+                    <div class="announcement-card" style="cursor: pointer;" onclick="showDynamicAnnouncement('${safeTitle}', '${safeContent}', '${safeImage}')" data-toggle="modal" data-target="#dynamicAnnouncementModal">
+                        <img src="${safeImage}" class="announcement-img">
+                        <div class="announcement-body">
+                            <span class="ann-tag">${item.tag || 'DUYURU'}</span>
+                            <h5 class="ann-title">${item.title}</h5>
+                            <p class="ann-desc">${item.content}</p>
+                        </div>
+                    </div>
+                </div>`;
+                announcementList.insertAdjacentHTML('beforeend', html);
+            });
+        });
+
+        function showServiceModal(title, img, desc) {
+            document.getElementById('serviceModalTitle').innerText = title;
+            document.getElementById('serviceModalImg').src = img;
+            document.getElementById('serviceModalDesc').innerText = desc + " hakkında detaylı bilgi almak için lütfen iletişime geçiniz.";
+            $('#dynamicServiceModal').modal('show');
+        }
+
+        function showDynamicAnnouncement(title, content, img) {
+            document.getElementById('dynamicModalTitle').innerText = title;
+            document.getElementById('dynamicModalBody').innerText = content;
+            
+            const imgEl = document.getElementById('dynamicModalImg');
+            if(img) {
+                imgEl.src = img;
+                imgEl.style.display = 'block';
+            } else {
+                imgEl.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

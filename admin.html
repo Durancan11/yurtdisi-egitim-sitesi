@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Global Vizyon - Yönetici Paneli 🛠️</title>
+    
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Poppins:400,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        body { background-color: #f4f6f9; font-family: 'Poppins', sans-serif; }
+        .admin-header { background: #333; padding: 15px 0; color: #fff; margin-bottom: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .admin-header h3 { color: #fff; margin: 0; font-weight: 700; }
+        .nav-pills .nav-link.active { background-color: #fcce2d; color: #000; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .nav-pills .nav-link { color: #333; background: #fff; margin-bottom: 10px; border-radius: 8px; transition: all 0.3s; }
+        .nav-pills .nav-link:hover { transform: translateX(5px); }
+        .card { border: none; box-shadow: 0 0 20px rgba(0,0,0,0.05); margin-bottom: 20px; border-radius: 12px; overflow: hidden; }
+        .card-header { background-color: #fff; border-bottom: 2px solid #fcce2d; font-weight: bold; font-size: 18px; padding: 15px 20px; }
+        .btn-warning { background-color: #fcce2d; border-color: #fcce2d; color: #000; font-weight: bold; }
+        .btn-warning:hover { background-color: #e6bc29; color: #000; }
+        .table img { width: 50px; height: 35px; object-fit: cover; border-radius: 4px; }
+        .action-btn { width: 32px; height: 32px; padding: 0; line-height: 32px; text-align: center; border-radius: 50%; border:none; margin: 0 2px; }
+        .btn-edit { background-color: #e3f2fd; color: #0d47a1; }
+        .btn-delete { background-color: #ffebee; color: #c62828; }
+        .btn-view { background-color: #e8f5e9; color: #2e7d32; }
+        .preview-img { max-width: 100%; height: 200px; object-fit: cover; border-radius: 8px; border: 1px solid #ddd; margin-top: 10px; display: none; }
+        
+        /* Mesajlar için özel stil */
+        .message-unread { font-weight: bold; background-color: #fff3cd; }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h3>Global Vizyon | <span style="font-size: 18px; color: #fcce2d;">Yönetim Paneli</span></h3>
+                <div>
+                    <a href="index.html" class="btn btn-outline-light btn-sm mr-2" target="_blank"><i class="fas fa-eye"></i> Siteyi Görüntüle</a>
+                    <button class="btn btn-danger btn-sm" onclick="factoryReset()"><i class="fas fa-bomb"></i> Fabrika Ayarları</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                    <a class="nav-link active" id="v-pills-hizmet-tab" data-toggle="pill" href="#v-pills-hizmet" role="tab" onclick="resetServiceForm()"><i class="fa fa-list mr-2"></i> Hizmet Yönetimi</a>
+                    <a class="nav-link" id="v-pills-duyuru-tab" data-toggle="pill" href="#v-pills-duyuru" role="tab" onclick="resetAnnouncementForm()"><i class="fa fa-bullhorn mr-2"></i> Duyuru Yönetimi</a>
+                    <a class="nav-link" id="v-pills-blog-tab" data-toggle="pill" href="#v-pills-blog" role="tab" onclick="resetBlogForm()"><i class="fa fa-newspaper mr-2"></i> Blog Yönetimi</a>
+                    <a class="nav-link" id="v-pills-mesaj-tab" data-toggle="pill" href="#v-pills-mesaj" role="tab" onclick="renderMessageTable()">
+                        <i class="fa fa-envelope mr-2"></i> Mesaj Kutusu 
+                        <span class="badge badge-danger ml-2" id="msgCount" style="display:none;">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-9">
+                <div class="tab-content" id="v-pills-tabContent">
+                    
+                    <div class="tab-pane fade show active" id="v-pills-hizmet" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span id="servCardTitle">🎓 Yeni Hizmet Ekle</span>
+                                <button class="btn btn-sm btn-secondary" onclick="resetServiceForm()" style="display:none;" id="servCancelBtn">İptal / Yeni Ekle</button>
+                            </div>
+                            <div class="card-body">
+                                <form id="serviceForm">
+                                    <input type="hidden" id="servId">
+                                    <div class="form-group">
+                                        <label>Hizmet Başlığı</label>
+                                        <input type="text" class="form-control" id="servTitle" placeholder="Örn: Dil Okulları" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Kısa Açıklama (Alt Metin)</label>
+                                        <input type="text" class="form-control" id="servDesc" placeholder="Örn: Program Detayları & Fiyatlar" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Görsel URL</label>
+                                        <input type="text" class="form-control" id="servImage" placeholder="https://..." oninput="previewImage('servImage', 'servPreview')" required>
+                                        <img id="servPreview" class="preview-img" src="">
+                                    </div>
+                                    <button type="submit" class="btn btn-warning px-4" id="servSubmitBtn"><i class="fas fa-plus"></i> Hizmeti Kaydet</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">📋 Mevcut Hizmetler</div>
+                            <div class="card-body p-0">
+                                <table class="table table-hover mb-0">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>Görsel</th>
+                                            <th>Başlık</th>
+                                            <th class="text-right">İşlem</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="serviceTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="v-pills-duyuru" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span id="annCardTitle">📢 Yeni Duyuru Ekle</span>
+                                <button class="btn btn-sm btn-secondary" onclick="resetAnnouncementForm()" style="display:none;" id="annCancelBtn">İptal / Yeni Ekle</button>
+                            </div>
+                            <div class="card-body">
+                                <form id="announcementForm">
+                                    <input type="hidden" id="annId">
+                                    <div class="form-group">
+                                        <label>Duyuru Başlığı</label>
+                                        <input type="text" class="form-control" id="annTitle" placeholder="Örn: İngiltere Yaz Okulu İndirimi" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Kısa Etiket</label>
+                                        <input type="text" class="form-control" id="annTag" placeholder="Örn: YENİ, FIRSAT">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Duyuru İçeriği</label>
+                                        <textarea class="form-control" id="annContent" rows="3" required></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Görsel URL</label>
+                                        <input type="text" class="form-control" id="annImage" oninput="previewImage('annImage', 'annPreview')">
+                                        <img id="annPreview" class="preview-img" src="">
+                                    </div>
+                                    <button type="submit" class="btn btn-warning px-4" id="annSubmitBtn"><i class="fas fa-plus"></i> Duyuruyu Ekle</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">📋 Mevcut Duyurular</div>
+                            <div class="card-body p-0">
+                                <table class="table table-hover mb-0">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>Görsel</th>
+                                            <th>Başlık</th>
+                                            <th class="text-right">İşlem</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="announcementTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="v-pills-blog" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span id="blogCardTitle">📰 Yeni Blog Yazısı Ekle</span>
+                                <button class="btn btn-sm btn-secondary" onclick="resetBlogForm()" style="display:none;" id="blogCancelBtn">İptal / Yeni Ekle</button>
+                            </div>
+                            <div class="card-body">
+                                <form id="blogForm">
+                                    <input type="hidden" id="blogId">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group"><label>Başlık</label><input type="text" class="form-control" id="blogTitle" required></div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group"><label>Yazar</label><input type="text" class="form-control" id="blogAuthor" required></div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group"><label>Etiket</label><input type="text" class="form-control" id="blogTag" required></div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group"><label>Tarih</label><input type="date" class="form-control" id="blogDate" required></div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label>Özet</label><textarea class="form-control" id="blogDesc" rows="2" required></textarea></div>
+                                    <div class="form-group"><label>İçerik</label><textarea class="form-control" id="blogContent" rows="4" required></textarea></div>
+                                    <div class="form-group">
+                                        <label>Görsel URL</label>
+                                        <input type="text" class="form-control" id="blogImage" oninput="previewImage('blogImage', 'blogPreview')" required>
+                                        <img id="blogPreview" class="preview-img" src="">
+                                    </div>
+                                    <button type="submit" class="btn btn-warning px-4" id="blogSubmitBtn"><i class="fas fa-plus"></i> Yayınla</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">📚 Mevcut Bloglar</div>
+                            <div class="card-body p-0">
+                                <table class="table table-hover mb-0">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>Görsel</th>
+                                            <th>Başlık</th>
+                                            <th class="text-right">İşlem</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="blogTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="v-pills-mesaj" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span>📧 Gelen Mesajlar</span>
+                                <button class="btn btn-sm btn-outline-danger" onclick="clearAllMessages()"><i class="fas fa-trash"></i> Tümünü Sil</button>
+                            </div>
+                            <div class="card-body p-0">
+                                <table class="table table-hover mb-0">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>Tarih</th>
+                                            <th>Gönderen</th>
+                                            <th>Konu</th>
+                                            <th class="text-right">İşlem</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="messageTableBody">
+                                        </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="messageModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #fcce2d;">
+                    <h5 class="modal-title font-weight-bold">Mesaj Detayı</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6"><strong>Kimden:</strong> <span id="msgFrom"></span></div>
+                        <div class="col-md-6 text-right"><strong>Tarih:</strong> <span id="msgDate"></span></div>
+                    </div>
+                    <div class="mb-3">
+                        <strong>E-Posta:</strong> <span id="msgEmail"></span>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Konu:</strong> <h5 id="msgSubject" class="text-primary mt-1"></h5>
+                    </div>
+                    <div class="p-3 bg-light rounded border">
+                        <p id="msgContent" style="white-space: pre-wrap;"></p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a id="btnReply" href="#" class="btn btn-primary"><i class="fas fa-reply"></i> Cevapla (Mail Aç)</a>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // === BAŞLANGIÇ VERİLERİ (SEED DATA) ===
+        // Eğer veritabanı (localStorage) boşsa, bu veriler otomatik yüklenecek.
+        
+        const defaultAnnouncements = [
+            { id: 101, title: '2026 WAT Kayıtları', tag: 'ABD', content: 'Amerika hayallerinizi ertelemeyin. En iyi iş pozisyonları ve cankurtaranlık görevleri için erken kayıt avantajı.', image: 'https://images.unsplash.com/photo-1485738422979-f5c462d49f74?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80' },
+            { id: 102, title: 'Almanya Şartlı Kabul', tag: 'Almanya', content: 'Mühendislik ve Mimarlık bölümleri için Almanya devlet üniversitelerine başvuru süreci 15 Temmuz\'a uzatıldı.', image: 'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80' },
+            { id: 103, title: 'ILAC Toronto Kampanyası', tag: 'Kanada', content: 'Kanada\'nın en büyük dil okulu ILAC\'ta TL sabitleme kampanyası. Vize reddinde %100 iade garantisi.', image: 'https://images.unsplash.com/photo-1517935706615-2717063c2225?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80' },
+            { id: 104, title: 'Dublin Work & Study', tag: 'İrlanda', content: '25 hafta dil eğitimi alana 1 yıl yasal çalışma izni. Dublin\'de hem İngilizce öğren hem para kazan.', image: 'https://images.unsplash.com/photo-1549918864-48ac978761a4?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80' },
+            { id: 105, title: 'Akdeniz\'de Yaz Okulu', tag: 'Malta', content: '3 ay eğitim alana 1 ay konaklama bizden. Malta\'nın tatil cenneti St. Julians\'ta eğitime katılın.', image: 'https://images.unsplash.com/photo-1520483601560-389dff434fdf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80' },
+            { id: 106, title: 'Sınavsız Üniversite', tag: 'Polonya', content: 'YÖK denkliği olan Polonya üniversitelerinde sınavsız lisans tamamlama ve 3500€\'dan başlayan fiyatlar.', image: 'https://images.unsplash.com/photo-1519197924294-4ba991a11128?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80' }
+        ];
+
+        const defaultBlogs = [
+            { id: 201, title: 'Yurtdışında Eğitim ve Kariyer', author: 'Ahmet Yılmaz', tag: 'Kariyer', date: '2025-11-20', desc: 'Yurtdışında eğitim almanın kariyerinize katkıları nelerdir?', content: 'Detaylı içerik yazısı buraya gelecek...', image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80' },
+            { id: 202, title: 'TOEFL vs IELTS: Hangisi?', author: 'Ayşe Demir', tag: 'Sınavlar', date: '2025-10-15', desc: 'Hangi sınav sizin için daha uygun? Karşılaştırmalı analiz.', content: 'Sınav detayları...', image: 'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=800&q=80' },
+            { id: 203, title: 'Vize Mülakat Tüyoları', author: 'Mehmet Öz', tag: 'Vize', date: '2025-09-05', desc: 'Vize görüşmesinde nelere dikkat etmelisiniz?', content: 'Mülakat taktikleri...', image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80' }
+        ];
+
+        // === GENEL YARDIMCILAR ===
+        function previewImage(inputId, imgId) {
+            const url = document.getElementById(inputId).value;
+            const img = document.getElementById(imgId);
+            if(url) { img.src = url; img.style.display = 'block'; } else { img.style.display = 'none'; }
+        }
+
+        // Sayfa Yüklendiğinde Çalışacak Kodlar
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeData(); // Önce verileri kontrol et ve gerekirse yükle
+            renderServiceTable();
+            renderAnnouncementTable();
+            renderBlogTable();
+            updateMessageCount();
+        });
+
+        // Veri Başlatma Fonksiyonu (Eğer boşsa doldur)
+        function initializeData() {
+            // Duyurular boşsa doldur
+            if (!localStorage.getItem('globalVizyonNews')) {
+                localStorage.setItem('globalVizyonNews', JSON.stringify(defaultAnnouncements));
+            }
+            // Bloglar boşsa doldur
+            if (!localStorage.getItem('globalVizyonBlogs')) {
+                localStorage.setItem('globalVizyonBlogs', JSON.stringify(defaultBlogs));
+            }
+        }
+
+        // === 1. HİZMET YÖNETİMİ ===
+        function renderServiceTable() {
+            const list = JSON.parse(localStorage.getItem('globalVizyonServices')) || [];
+            const tbody = document.getElementById('serviceTableBody');
+            tbody.innerHTML = '';
+            list.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><img src="${item.image}" alt="img"></td>
+                    <td>${item.title}</td>
+                    <td class="text-right">
+                        <button class="action-btn btn-edit" onclick="editService(${item.id})"><i class="fas fa-pen"></i></button>
+                        <button class="action-btn btn-delete" onclick="deleteService(${item.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        document.getElementById('serviceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('servId').value;
+            let list = JSON.parse(localStorage.getItem('globalVizyonServices')) || [];
+            const itemData = {
+                id: (idVal !== "") ? parseInt(idVal) : Date.now(),
+                title: document.getElementById('servTitle').value,
+                desc: document.getElementById('servDesc').value,
+                image: document.getElementById('servImage').value
+            };
+
+            if (idVal !== "") {
+                const index = list.findIndex(x => x.id === parseInt(idVal));
+                if(index !== -1) { list[index] = itemData; Swal.fire('Güncellendi', 'Hizmet güncellendi.', 'success'); }
+            } else {
+                list.push(itemData); Swal.fire('Eklendi', 'Yeni hizmet eklendi.', 'success');
+            }
+            localStorage.setItem('globalVizyonServices', JSON.stringify(list));
+            renderServiceTable(); resetServiceForm();
+        });
+
+        function editService(id) {
+            const list = JSON.parse(localStorage.getItem('globalVizyonServices')) || [];
+            const item = list.find(x => x.id === id);
+            if(item) {
+                document.getElementById('servId').value = item.id;
+                document.getElementById('servTitle').value = item.title;
+                document.getElementById('servDesc').value = item.desc;
+                document.getElementById('servImage').value = item.image;
+                previewImage('servImage', 'servPreview');
+                document.getElementById('servCardTitle').innerText = "✏️ Hizmeti Düzenle";
+                document.getElementById('servSubmitBtn').innerText = "Değişiklikleri Kaydet";
+                document.getElementById('servSubmitBtn').classList.replace('btn-warning', 'btn-primary');
+                document.getElementById('servCancelBtn').style.display = 'block';
+                window.scrollTo(0,0);
+            }
+        }
+
+        function deleteService(id) {
+            Swal.fire({ title: 'Silinsin mi?', icon: 'warning', showCancelButton: true, confirmButtonText: 'Evet' }).then((result) => {
+                if (result.isConfirmed) {
+                    let list = JSON.parse(localStorage.getItem('globalVizyonServices')) || [];
+                    list = list.filter(x => x.id !== id);
+                    localStorage.setItem('globalVizyonServices', JSON.stringify(list));
+                    renderServiceTable();
+                    Swal.fire('Silindi', '', 'success');
+                }
+            });
+        }
+
+        function resetServiceForm() {
+            document.getElementById('serviceForm').reset();
+            document.getElementById('servId').value = '';
+            document.getElementById('servPreview').style.display = 'none';
+            document.getElementById('servCardTitle').innerText = "🎓 Yeni Hizmet Ekle";
+            document.getElementById('servSubmitBtn').innerText = "Hizmeti Kaydet";
+            document.getElementById('servSubmitBtn').classList.replace('btn-primary', 'btn-warning');
+            document.getElementById('servCancelBtn').style.display = 'none';
+        }
+
+        // === 2. DUYURU YÖNETİMİ ===
+        function renderAnnouncementTable() {
+            const list = JSON.parse(localStorage.getItem('globalVizyonNews')) || [];
+            const tbody = document.getElementById('announcementTableBody');
+            tbody.innerHTML = '';
+            list.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><img src="${item.image}" alt="img"></td>
+                    <td>${item.title}</td>
+                    <td class="text-right">
+                        <button class="action-btn btn-edit" onclick="editAnnouncement(${item.id})"><i class="fas fa-pen"></i></button>
+                        <button class="action-btn btn-delete" onclick="deleteAnnouncement(${item.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        document.getElementById('announcementForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('annId').value;
+            let list = JSON.parse(localStorage.getItem('globalVizyonNews')) || [];
+            const itemData = {
+                id: (idVal !== "") ? parseInt(idVal) : Date.now(),
+                title: document.getElementById('annTitle').value,
+                tag: document.getElementById('annTag').value,
+                content: document.getElementById('annContent').value,
+                image: document.getElementById('annImage').value,
+                date: new Date().toLocaleDateString('tr-TR')
+            };
+
+            if (idVal !== "") {
+                const index = list.findIndex(x => x.id === parseInt(idVal));
+                if(index !== -1) { list[index] = itemData; Swal.fire('Güncellendi', 'Duyuru güncellendi.', 'success'); }
+            } else {
+                list.unshift(itemData); Swal.fire('Eklendi', 'Duyuru eklendi.', 'success');
+            }
+            localStorage.setItem('globalVizyonNews', JSON.stringify(list));
+            renderAnnouncementTable(); resetAnnouncementForm();
+        });
+
+        function editAnnouncement(id) {
+            const list = JSON.parse(localStorage.getItem('globalVizyonNews')) || [];
+            const item = list.find(x => x.id === id);
+            if(item) {
+                document.getElementById('annId').value = item.id;
+                document.getElementById('annTitle').value = item.title;
+                document.getElementById('annTag').value = item.tag;
+                document.getElementById('annContent').value = item.content;
+                document.getElementById('annImage').value = item.image;
+                previewImage('annImage', 'annPreview');
+                document.getElementById('annCardTitle').innerText = "✏️ Duyuruyu Düzenle";
+                document.getElementById('annSubmitBtn').innerText = "Değişiklikleri Kaydet";
+                document.getElementById('annSubmitBtn').classList.replace('btn-warning', 'btn-primary');
+                document.getElementById('annCancelBtn').style.display = 'block';
+                window.scrollTo(0,0);
+            }
+        }
+
+        function deleteAnnouncement(id) {
+            Swal.fire({ title: 'Silinsin mi?', icon: 'warning', showCancelButton: true, confirmButtonText: 'Evet' }).then((result) => {
+                if (result.isConfirmed) {
+                    let list = JSON.parse(localStorage.getItem('globalVizyonNews')) || [];
+                    list = list.filter(x => x.id !== id);
+                    localStorage.setItem('globalVizyonNews', JSON.stringify(list));
+                    renderAnnouncementTable();
+                    Swal.fire('Silindi', '', 'success');
+                }
+            });
+        }
+
+        function resetAnnouncementForm() {
+            document.getElementById('announcementForm').reset();
+            document.getElementById('annId').value = '';
+            document.getElementById('annPreview').style.display = 'none';
+            document.getElementById('annCardTitle').innerText = "📢 Yeni Duyuru Ekle";
+            document.getElementById('annSubmitBtn').innerText = "Duyuruyu Ekle";
+            document.getElementById('annSubmitBtn').classList.replace('btn-primary', 'btn-warning');
+            document.getElementById('annCancelBtn').style.display = 'none';
+        }
+
+        // === 3. BLOG YÖNETİMİ ===
+        function renderBlogTable() {
+            const list = JSON.parse(localStorage.getItem('globalVizyonBlogs')) || [];
+            const tbody = document.getElementById('blogTableBody');
+            tbody.innerHTML = '';
+            list.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><img src="${item.image}" alt="img"></td>
+                    <td>${item.title}</td>
+                    <td class="text-right">
+                        <button class="action-btn btn-edit" onclick="editBlog(${item.id})"><i class="fas fa-pen"></i></button>
+                        <button class="action-btn btn-delete" onclick="deleteBlog(${item.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        document.getElementById('blogForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('blogId').value;
+            let list = JSON.parse(localStorage.getItem('globalVizyonBlogs')) || [];
+            const itemData = {
+                id: (idVal !== "") ? parseInt(idVal) : Date.now(),
+                title: document.getElementById('blogTitle').value,
+                author: document.getElementById('blogAuthor').value,
+                tag: document.getElementById('blogTag').value,
+                date: document.getElementById('blogDate').value,
+                desc: document.getElementById('blogDesc').value,
+                content: document.getElementById('blogContent').value,
+                image: document.getElementById('blogImage').value
+            };
+
+            if (idVal !== "") {
+                const index = list.findIndex(x => x.id === parseInt(idVal));
+                if(index !== -1) { list[index] = itemData; Swal.fire('Güncellendi', 'Blog güncellendi.', 'success'); }
+            } else {
+                list.unshift(itemData); Swal.fire('Eklendi', 'Blog eklendi.', 'success');
+            }
+            localStorage.setItem('globalVizyonBlogs', JSON.stringify(list));
+            renderBlogTable(); resetBlogForm();
+        });
+
+        function editBlog(id) {
+            const list = JSON.parse(localStorage.getItem('globalVizyonBlogs')) || [];
+            const item = list.find(x => x.id === id);
+            if(item) {
+                document.getElementById('blogId').value = item.id;
+                document.getElementById('blogTitle').value = item.title;
+                document.getElementById('blogAuthor').value = item.author;
+                document.getElementById('blogTag').value = item.tag;
+                document.getElementById('blogDate').value = item.date;
+                document.getElementById('blogDesc').value = item.desc;
+                document.getElementById('blogContent').value = item.content;
+                document.getElementById('blogImage').value = item.image;
+                previewImage('blogImage', 'blogPreview');
+                document.getElementById('blogCardTitle').innerText = "✏️ Blog Yazısını Düzenle";
+                document.getElementById('blogSubmitBtn').innerText = "Değişiklikleri Kaydet";
+                document.getElementById('blogSubmitBtn').classList.replace('btn-warning', 'btn-primary');
+                document.getElementById('blogCancelBtn').style.display = 'block';
+                window.scrollTo(0,0);
+            }
+        }
+
+        function deleteBlog(id) {
+            Swal.fire({ title: 'Silinsin mi?', icon: 'warning', showCancelButton: true, confirmButtonText: 'Evet' }).then((result) => {
+                if (result.isConfirmed) {
+                    let list = JSON.parse(localStorage.getItem('globalVizyonBlogs')) || [];
+                    list = list.filter(x => x.id !== id);
+                    localStorage.setItem('globalVizyonBlogs', JSON.stringify(list));
+                    renderBlogTable();
+                    Swal.fire('Silindi', '', 'success');
+                }
+            });
+        }
+
+        function resetBlogForm() {
+            document.getElementById('blogForm').reset();
+            document.getElementById('blogId').value = '';
+            document.getElementById('blogPreview').style.display = 'none';
+            document.getElementById('blogCardTitle').innerText = "📰 Yeni Blog Yazısı Ekle";
+            document.getElementById('blogSubmitBtn').innerText = "Yayınla";
+            document.getElementById('blogSubmitBtn').classList.replace('btn-primary', 'btn-warning');
+            document.getElementById('blogCancelBtn').style.display = 'none';
+        }
+
+        // === 4. MESAJ YÖNETİMİ ===
+        function renderMessageTable() {
+            const list = JSON.parse(localStorage.getItem('globalVizyonMessages')) || [];
+            const tbody = document.getElementById('messageTableBody');
+            tbody.innerHTML = '';
+
+            if (list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="text-center py-4 text-muted">Henüz hiç mesaj yok.</td></tr>';
+                return;
+            }
+
+            list.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${item.date}</td>
+                    <td>${item.name}</td>
+                    <td>${item.subject}</td>
+                    <td class="text-right">
+                        <button class="action-btn btn-view" onclick="viewMessage(${item.id})" title="Oku"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn btn-delete" onclick="deleteMessage(${item.id})" title="Sil"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            updateMessageCount();
+        }
+
+        function viewMessage(id) {
+            const list = JSON.parse(localStorage.getItem('globalVizyonMessages')) || [];
+            const item = list.find(x => x.id === id);
+            
+            if(item) {
+                document.getElementById('msgFrom').innerText = item.name;
+                document.getElementById('msgDate').innerText = item.date;
+                document.getElementById('msgEmail').innerText = item.email;
+                document.getElementById('msgSubject').innerText = item.subject;
+                document.getElementById('msgContent').innerText = item.message;
+                
+                const mailtoLink = `mailto:${item.email}?subject=RE: ${item.subject}&body=Sayın ${item.name},%0D%0A%0D%0Aİletişim formundan gönderdiğiniz mesaj için teşekkürler.`;
+                document.getElementById('btnReply').setAttribute('href', mailtoLink);
+
+                $('#messageModal').modal('show');
+            }
+        }
+
+        function deleteMessage(id) {
+            Swal.fire({ title: 'Mesaj Silinsin mi?', icon: 'warning', showCancelButton: true, confirmButtonText: 'Evet Sil' }).then((result) => {
+                if (result.isConfirmed) {
+                    let list = JSON.parse(localStorage.getItem('globalVizyonMessages')) || [];
+                    list = list.filter(x => x.id !== id);
+                    localStorage.setItem('globalVizyonMessages', JSON.stringify(list));
+                    renderMessageTable();
+                    Swal.fire('Silindi', '', 'success');
+                }
+            });
+        }
+
+        function clearAllMessages() {
+            Swal.fire({ title: 'TÜM MESAJLAR SİLİNSİN Mİ?', text: 'Bu işlem geri alınamaz!', icon: 'error', showCancelButton: true, confirmButtonText: 'Evet, Hepsini Sil' }).then((result) => {
+                if (result.isConfirmed) {
+                    localStorage.removeItem('globalVizyonMessages');
+                    renderMessageTable();
+                    Swal.fire('Temizlendi', 'Gelen kutusu boşaltıldı.', 'success');
+                }
+            });
+        }
+
+        function updateMessageCount() {
+            const list = JSON.parse(localStorage.getItem('globalVizyonMessages')) || [];
+            const count = list.length;
+            const badge = document.getElementById('msgCount');
+            if(count > 0) {
+                badge.innerText = count;
+                badge.style.display = 'inline-block';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function factoryReset() {
+            Swal.fire({ title: 'Tüm veriler silinecek!', icon: 'error', showCancelButton: true, confirmButtonText: 'Sil' }).then((result) => {
+                if (result.isConfirmed) {
+                    localStorage.clear();
+                    location.reload(); 
+                }
+            });
+        }
+    </script>
+</body>
+</html>

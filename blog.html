@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Global Vizyon - Blog & Haberler 📰</title>
+    
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="images/fevicon.png" type="image/gif" />
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700,800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- GENEL AYARLAR --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        /* --- HEADER (DÜZELTİLDİ) --- */
+        .header_section {
+            background-color: #fff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05); /* Daha yumuşak gölge */
+            padding: 15px 0;
+            position: relative;
+            z-index: 999;
+        }
+
+        /* Logo Ayarı */
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            padding: 0;
+        }
+        .logo_text_group {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1.1;
+            margin-left: 12px;
+        }
+        
+        /* Menü Linkleri */
+        .navbar-nav .nav-link {
+            color: #333 !important;
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 10px 18px !important;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .active > .nav-link {
+            color: #fcce2d !important;
+            background: rgba(252, 206, 45, 0.1); /* Hafif sarı arka plan */
+            border-radius: 5px;
+        }
+        
+        /* Sosyal Medya İkonları */
+        .social_icon_header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0;
+            padding: 0;
+        }
+        .social_icon_header li {
+            list-style: none;
+            margin-left: 10px;
+        }
+        .social_icon_header li a {
+            color: #777;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #fff;
+            border: 1px solid #eee;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social_icon_header li a:hover {
+            color: #fff;
+            transform: translateY(-3px); 
+            border-color: transparent;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .social_icon_header li a.fb:hover { background: #3b5998; }
+        .social_icon_header li a.tw:hover { background: #1da1f2; }
+        .social_icon_header li a.li:hover { background: #0077b5; }
+        .social_icon_header li a.in:hover { background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); }
+
+        /* --- BLOG BÖLÜMÜ --- */
+        .blog_section {
+            padding-top: 80px; 
+            padding-bottom: 80px;
+        }
+
+        .blog-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: all 0.4s ease;
+            height: 100%;
+            border: 1px solid #f0f0f0;
+            position: relative;
+            top: 0;
+        }
+        .blog-card:hover {
+            top: -10px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-color: #fcce2d;
+        }
+        .blog-img-container {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        .blog-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .blog-card:hover .blog-img-container img {
+            transform: scale(1.1);
+        }
+        .blog-tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: #fcce2d;
+            color: #000;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            z-index: 2;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        .blog-content {
+            padding: 30px;
+        }
+        .blog-meta {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+        .blog-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            color: #222;
+        }
+        .blog-text {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        /* Button Stilleri */
+        .read-more-btn {
+            background-color: transparent;
+            color: #fcce2d;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 13px;
+            border: 2px solid #fcce2d;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .read-more-btn:hover {
+            background-color: #fcce2d;
+            color: #000;
+            text-decoration: none;
+        }
+        
+        .load-more-btn {
+            background-color: #2b2b2b;
+            color: #fff;
+            padding: 15px 50px;
+            border-radius: 50px;
+            font-weight: 700;
+            border: none;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .load-more-btn:hover {
+            background-color: #fcce2d;
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            text-decoration: none;
+        }
+
+        .hidden-post {
+            display: none; 
+        }
+
+        /* --- FOOTER ÖZEL STİLİ --- */
+        .footer_section {
+            background-color: #1a1a1a !important; 
+            color: #bbb !important;
+            padding-top: 60px;
+            padding-bottom: 20px;
+            margin-top: 0;
+        }
+        .subscribe_container_custom {
+            background-color: #222; 
+            padding: 40px; 
+            border-radius: 15px; 
+            margin-bottom: 60px; 
+            border-left: 6px solid #fcce2d;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .information_text {
+            color: #fff !important;
+            margin-bottom: 25px;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .footer_menu ul { padding: 0; list-style: none; }
+        .footer_menu ul li { margin-bottom: 12px; }
+        .footer_menu ul li a {
+            color: #bbb !important;
+            transition: 0.3s;
+            text-decoration: none;
+            font-size: 15px;
+        }
+        .footer_menu ul li a:hover {
+            color: #fcce2d !important;
+            padding-left: 8px;
+        }
+        .copyright_section {
+            background-color: #000 !important;
+            padding: 25px 0;
+            color: #666;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+        .footer_logo_wrapper a { text-decoration: none; display: flex; align-items: center; }
+    </style>
+</head>
+
+<body>
+
+    <div class="header_section">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light justify-content-between">
+                
+                <div class="d-flex align-items-center">
+                    <a class="navbar-brand" href="index.html">
+                        <i class="fa fa-globe" style="font-size: 40px; color: #fcce2d; margin-right: 12px;"></i>
+                        <div class="logo_text_group">
+                            <span style="display: block; font-size: 26px; font-weight: 900; color: #222; letter-spacing: -0.5px;">GLOBAL</span>
+                            <span style="display: block; font-size: 12px; font-weight: 700; color: #fcce2d; letter-spacing: 3px;">VIZYON 🎓</span>
+                        </div>
+                    </a>
+                    
+                    <button class="navbar-toggler ml-3" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse ml-4" id="navbarSupportedContent">
+                        <ul class="navbar-nav">
+                            <li class="nav-item"><a class="nav-link" href="index.html">🏠 Anasayfa</a></li>
+                            <li class="nav-item"><a class="nav-link" href="about.html">🏢 Hakkımızda</a></li>
+                            <li class="nav-item"><a class="nav-link" href="services.html">📚 Hizmetler</a></li>
+                            <li class="nav-item active"><a class="nav-link" href="blog.html">📰 Blog</a></li>
+                            <li class="nav-item"><a class="nav-link" href="contact.html">📞 İletişim</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="d-none d-lg-block">
+                    <ul class="social_icon_header">
+                        <li><a href="#" class="fb"><i class="fa fa-facebook"></i></a></li>
+                        <li><a href="#" class="tw"><i class="fa fa-twitter"></i></a></li>
+                        <li><a href="#" class="li"><i class="fa fa-linkedin"></i></a></li>
+                        <li><a href="#" class="in"><i class="fa fa-instagram"></i></a></li>
+                    </ul>
+                </div>
+
+            </nav>
+        </div>
+    </div>
+
+    <div class="blog_section">
+        <div class="container">
+            <div class="text-center mb-5" style="margin-top: 20px;">
+                <h1 style="font-weight: 800; font-size: 48px; color: #333; margin-bottom: 15px;">📰 Blog & <span style="color: #fcce2d">Haberler</span></h1>
+                <p style="color: #777; max-width: 600px; margin: 0 auto; font-size: 16px;">Yurtdışı eğitim süreçleri, vize ipuçları ve ülke rehberleri hakkında en güncel yazılarımız. Bilgi güçtür! 💪</p>
+            </div>
+            
+            <div class="row" id="blog-container">
+                
+                <div class="col-md-4 mb-4">
+                    <div class="blog-card">
+                        <div class="blog-img-container">
+                            <span class="blog-tag">Almanya 🇩🇪</span>
+                            <img src="images/img-7.png" alt="Almanya Üniversite">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span>📅 28 Kasım 2025</span>
+                                <span>✍️ Canan Yılmaz</span>
+                            </div>
+                            <h3 class="blog-title">Almanya'da Ücretsiz Üniversite Fırsatları 🎓</h3>
+                            <p class="blog-text">Avrupa'nın kalbi Almanya'da devlet üniversitelerinin birçoğu ücretsiz eğitim sunuyor. Başvuru şartları, bloke hesap ve dil yeterliliği hakkında her şey.</p>
+                            <button class="read-more-btn" data-toggle="modal" data-target="#blogDetailModal" 
+                                onclick="showBlogDetail('Almanya\'da Ücretsiz Eğitim', 'images/img-7.png', 'Almanya, uluslararası öğrenciler için bir cennet. Devlet üniversitelerinde harç ücreti yok, sadece dönemlik katkı payı var. Bloke hesap limiti 2025 yılı için 11.208 Euro olarak güncellendi. Almanca veya İngilizce program seçenekleri mevcut.')">
+                                Devamını Oku <i class="fa fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="blog-card">
+                        <div class="blog-img-container">
+                            <span class="blog-tag">İngiltere 🇬🇧</span>
+                            <img src="images/img-3.png" alt="Londra Yaşam"> </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span>📅 25 Kasım 2025</span>
+                                <span>✍️ Mert Demir</span>
+                            </div>
+                            <h3 class="blog-title">Londra'da Öğrenci Olmak: Maliyetler 💷</h3>
+                            <p class="blog-text">İngiltere'nin başkentinde bir öğrenci olarak yaşamanın aylık maliyeti nedir? Konaklama, ulaşım ve sosyal yaşam rehberi ile bütçenizi planlayın.</p>
+                            <button class="read-more-btn" data-toggle="modal" data-target="#blogDetailModal"
+                                onclick="showBlogDetail('Londra Yaşam Rehberi', 'images/img-3.png', 'Londra pahalı bir şehir olsa da öğrenciler için birçok indirim mevcut. Aylık ortalama konaklama 800-1200 GBP arası değişiyor. Market alışverişi için Lidl ve Aldi tercih edilebilir. Oyster Card ile ulaşımda %30 indirim alabilirsiniz.')">
+                                Devamını Oku <i class="fa fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="blog-card">
+                        <div class="blog-img-container">
+                            <span class="blog-tag">Rehber 🎒</span>
+                            <img src="images/img-2.png" alt="Bavul Hazırlığı"> </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span>📅 18 Kasım 2025</span>
+                                <span>✍️ Editör Ekibi</span>
+                            </div>
+                            <h3 class="blog-title">Work and Travel Bavul Hazırlığı ✈️</h3>
+                            <p class="blog-text">Amerika yolculuğuna çıkmadan önce unutmamanız gerekenler listesi. Priz dönüştürücüden, sağlık sigortası belgelerine kadar kritik eşyalar.</p>
+                            <button class="read-more-btn" data-toggle="modal" data-target="#blogDetailModal"
+                                onclick="showBlogDetail('WAT Bavul Listesi', 'images/img-2.png', 'En önemlisi ABD uyumlu priz dönüştürücü! Ayrıca ilaçlarınızın reçetelerini yanınıza almayı unutmayın. Pasaport ve DS-2019 belgeniz el çantanızda olmalı. Havanın durumuna göre kat kat giyilebilecek kıyafetler seçin.')">
+                                Devamını Oku <i class="fa fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4 hidden-post">
+                    <div class="blog-card">
+                        <div class="blog-img-container">
+                            <span class="blog-tag" style="background-color:#ff4757; color:#fff;">Kanada 🇨🇦</span>
+                            <img src="images/img-5.png" alt="Kanada">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta"><span>📅 10 Kasım 2025</span><span>✍️ Ali Veli</span></div>
+                            <h3 class="blog-title">Kanada'da Eğitim ve Çalışma İzni 🍁</h3>
+                            <p class="blog-text">Mezuniyet sonrası 3 yıla kadar çalışma izni (PGWP) veren Kanada, öğrenciler için en popüler rotalardan biri.</p>
+                            <button class="read-more-btn" data-toggle="modal" data-target="#blogDetailModal" onclick="showBlogDetail('Kanada PGWP', 'images/img-5.png', 'Kanada\'da devlet kolejlerinden mezun olanlar PGWP hakkı kazanır. Bu izinle tam zamanlı çalışabilir ve göçmenlik başvurusu yapabilirsiniz.')">Devamını Oku <i class="fa fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                 <div class="col-md-4 mb-4 hidden-post">
+                    <div class="blog-card">
+                        <div class="blog-img-container">
+                            <span class="blog-tag" style="background-color:#2ed573; color:#fff;">İrlanda 🇮🇪</span>
+                            <img src="images/img-6.png" alt="İrlanda">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta"><span>📅 05 Kasım 2025</span><span>✍️ Ayşe Can</span></div>
+                            <h3 class="blog-title">Work and Study: İrlanda Fırsatı 🍀</h3>
+                            <p class="blog-text">Hem dil öğrenip hem çalışmak isteyenler için İrlanda'da saatlik asgari ücret 12.70 Euro'ya yükseldi.</p>
+                            <button class="read-more-btn" data-toggle="modal" data-target="#blogDetailModal" onclick="showBlogDetail('İrlanda Work & Study', 'images/img-6.png', '25 hafta ve üzeri dil okulu kaydı yaptıran öğrenciler part-time çalışma iznine sahip olur. Dublin teknoloji devlerinin merkezidir.')">Devamını Oku <i class="fa fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="col-md-4 mb-4 hidden-post">
+                    <div class="blog-card">
+                        <div class="blog-img-container">
+                            <span class="blog-tag" style="background-color:#5352ed; color:#fff;">Teknoloji 💻</span>
+                            <img src="images/img-4.png" alt="Yapay Zeka">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta"><span>📅 01 Kasım 2025</span><span>✍️ Tekno Ekip</span></div>
+                            <h3 class="blog-title">Eğitimde Yapay Zeka Devrimi 🤖</h3>
+                            <p class="blog-text">Yurtdışı üniversiteleri müfredatlarına AI derslerini nasıl entegre ediyor? Geleceğin meslekleri değişiyor.</p>
+                            <button class="read-more-btn" data-toggle="modal" data-target="#blogDetailModal" onclick="showBlogDetail('Eğitim ve AI', 'images/img-4.png', 'Artık sadece bilgisayar mühendisleri değil, hukuk ve tıp öğrencileri de yapay zeka okur yazarlığı dersleri alıyor.')">Devamını Oku <i class="fa fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="row">
+                <div class="col-12 text-center mt-5">
+                    <a href="javascript:void(0);" onclick="loadMorePosts()" class="load-more-btn" id="loadBtn">Tüm Yazıları Gör 📚</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal fade" id="blogDetailModal" tabindex="-1" role="dialog" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+        <div class="modal-content" style="border-radius: 15px; border: none;">
+          <div class="modal-header" style="border-bottom: none; padding: 20px 30px;">
+            <h5 class="modal-title font-weight-bold" id="modalTitle" style="font-size: 24px;">Blog Başlığı</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true" style="font-size: 30px;">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body" style="padding: 0 30px 30px 30px;">
+            <img id="modalImg" src="" class="img-fluid rounded mb-4" style="width: 100%; height: 300px; object-fit: cover; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            <div style="color: #555; font-size: 16px; line-height: 1.8;" id="modalContent">
+                </div>
+            <div class="alert alert-warning mt-4">
+                <strong>💡 Bilgi:</strong> Daha detaylı bilgi ve başvuru için bizimle iletişime geçebilirsiniz.
+            </div>
+          </div>
+          <div class="modal-footer" style="border-top: none;">
+            <a href="contact.html" class="btn btn-warning font-weight-bold">Bize Ulaşın 📞</a>
+            <button type="button" class="btn btn-light" data-dismiss="modal">Kapat</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer_section">
+        <div class="container">
+            <div class="subscribe_container_custom">
+                <h3 style="color: #fff; margin:0;">📩 Bültenimize Abone Olun</h3>
+                <div style="flex-grow:1; text-align:right;">
+                    <input type="text" placeholder="E-posta Adresiniz" style="padding:12px 20px; border-radius:30px; border:none; width:60%; background: #333; color: #fff; outline: none;">
+                    <a href="#" class="btn btn-warning font-weight-bold ml-2" style="background-color: #fcce2d; border:none; border-radius: 30px; padding: 12px 30px;">GÖNDER 🚀</a>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="information_text">📞 İletişim</h4>
+                    <div style="margin-bottom: 12px;"><a href="#" style="color:#bbb; text-decoration: none;"><img src="images/call-icon1.png" style="margin-right: 10px;"> +90 262 303 00 00</a></div>
+                    <div style="margin-bottom: 12px;"><a href="#" style="color:#bbb; text-decoration: none;"><img src="images/mail-icon1.png" style="margin-right: 10px;"> info@globalvizyon.com</a></div>
+                    <div style="color:#bbb;"><span style="margin-right: 10px;">📍</span> KOÜ Teknoloji Fak. İzmit</div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="information_text">ℹ️ Bilgilendirme</h4>
+                    <p style="color: #bbb; line-height: 1.8;">En güncel burs haberleri ve vize değişikliklerinden haberdar olmak için blog sayfamızı takip etmeyi unutmayın.</p>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="information_text">⚡ Hızlı Linkler</h4>
+                    <div class="footer_menu">
+                        <ul>
+                            <li><a href="index.html">Anasayfa</a></li>
+                            <li><a href="about.html">Hakkımızda</a></li>
+                            <li><a href="services.html">Hizmetler</a></li>
+                            <li><a href="contact.html">İletişim</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="footer_logo_wrapper" style="margin-top: 10px;">
+                        <a href="index.html">
+                            <i class="fa fa-globe" style="font-size: 40px; color: #fcce2d; margin-right: 15px;"></i>
+                            <div style="line-height: 1; text-align: left;">
+                                <span style="display: block; font-size: 24px; font-weight: 900; color: #ffffff; letter-spacing: 1px;">GLOBAL</span>
+                                <span style="display: block; font-size: 12px; font-weight: 700; color: #fcce2d; letter-spacing: 2px;">VIZYON 🎓</span>
+                            </div>
+                        </a>
+                        <p style="color: #666; font-size: 13px; margin-top: 20px; line-height: 1.5;">Geleceğinizi profesyonellerle planlayın. Hayalleriniz sınır tanımasın.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="copyright_section">
+        <div class="container">
+            <p style="margin:0;">© 2025 Tüm Hakları Saklıdır. <span style="color: #fcce2d;">Global Vizyon</span> 🌟</p>
+        </div>
+    </div>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-3.0.0.min.js"></script>
+    <script src="js/plugin.js"></script>
+    <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+    <script src="js/custom.js"></script>
+    <script src="js/owl.carousel.js"></script>
+    <script src="https:cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.js"></script>
+
+    <script>
+        // 1. Modal İçeriğini Doldurma Fonksiyonu
+        function showBlogDetail(title, imageSrc, content) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalImg').src = imageSrc;
+            document.getElementById('modalContent').innerText = content;
+        }
+
+        // 2. "Tüm Yazıları Gör" Butonu Fonksiyonu
+        function loadMorePosts() {
+            var hiddenPosts = document.querySelectorAll('.hidden-post');
+            hiddenPosts.forEach(function(post) {
+                post.style.display = 'block';
+                post.style.opacity = 0;
+                setTimeout(function(){
+                      post.style.transition = "opacity 1s";
+                      post.style.opacity = 1;
+                }, 100);
+            });
+
+            var btn = document.getElementById('loadBtn');
+            btn.innerText = "Tüm İçerikler Yüklendi ✅";
+            btn.classList.remove('load-more-btn');
+            btn.classList.add('btn', 'btn-success', 'disabled');
+            btn.style.cursor = "default";
+        }
+
+        // 3. YENİ EKLENEN SCRIPT: LOCAL STORAGE'DAN VERİ ÇEKME
+        document.addEventListener("DOMContentLoaded", function() {
+            const blogContainer = document.getElementById('blog-container');
+            
+            // Local Storage'dan veriyi al, yoksa boş dizi döndür
+            const storedBlogs = JSON.parse(localStorage.getItem('globalVizyonBlogs')) || [];
+
+            // Diziyi ters çevir ki en son eklenen en üstte görünsün
+            storedBlogs.reverse().forEach(blog => {
+                // Her bir blog için HTML kartı oluştur (Senin tasarımınla birebir aynı)
+                // Tek tırnak işaretlerini (apostrof) kaçış karakteriyle düzeltiyoruz ki JS hatası vermesin
+                const safeTitle = blog.title.replace(/'/g, "\\'");
+                const safeContent = blog.content.replace(/'/g, "\\'");
+
+                const html = `
+                    <div class="col-md-4 mb-4 new-dynamic-post">
+                        <div class="blog-card">
+                            <div class="blog-img-container">
+                                <span class="blog-tag">${blog.tag}</span>
+                                <img src="${blog.image}" alt="${blog.title}">
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    <span>📅 ${blog.date}</span>
+                                    <span>✍️ ${blog.author}</span>
+                                </div>
+                                <h3 class="blog-title">${blog.title}</h3>
+                                <p class="blog-text">${blog.desc}</p>
+                                <button class="read-more-btn" 
+                                    onclick="showBlogDetail('${safeTitle}', '${blog.image}', '${safeContent}')"
+                                    data-toggle="modal" data-target="#blogDetailModal">
+                                    Devamını Oku <i class="fa fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Oluşturulan kartı listenin EN BAŞINA ekle
+                blogContainer.insertAdjacentHTML('afterbegin', html);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Global Vizyon - İletişim 📞</title>
+    
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="images/fevicon.png" type="image/gif" />
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,600,700,800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        /* --- GENEL AYARLAR --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #121212; /* Derin Siyah Zemin */
+            color: #fff;
+        }
+
+        /* --- YENİ HEADER TASARIMI --- */
+        .header_section {
+            width: 100%;
+            background-color: #ffffff !important; /* Arka plan BEYAZ */
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Navbar Düzeni */
+        .navbar {
+            padding: 0;
+        }
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            margin-right: 30px;
+        }
+        
+        /* Menü Linkleri */
+        .navbar-nav .nav-link {
+            color: #333 !important; /* Yazı rengi KOYU */
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 10px 15px !important;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        /* Menü Hover Efekti */
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .active > .nav-link {
+            color: #fcce2d !important; /* Hover rengi SARI */
+            transform: translateY(-2px);
+        }
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #fcce2d;
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .active > .nav-link::after {
+            width: 80%;
+        }
+
+        /* Sosyal Medya İkonları */
+        .social_icon_header {
+            display: flex;
+            align-items: center;
+        }
+        .social_icon_header li {
+            list-style: none;
+            margin-left: 15px;
+        }
+        .social_icon_header li a {
+            color: #333;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            transition: all 0.4s ease;
+        }
+        /* Sosyal Medya Hover Efektleri (Renkli) */
+        .social_icon_header li a:hover {
+            color: #fff;
+            transform: rotate(360deg);
+        }
+        .social_icon_header li a.fb:hover { background: #3b5998; }
+        .social_icon_header li a.tw:hover { background: #1da1f2; }
+        .social_icon_header li a.li:hover { background: #0077b5; }
+        .social_icon_header li a.in:hover { background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); }
+
+
+        /* --- İLETİŞİM ALANI (KORUNDU) --- */
+        .contact_section {
+            background-color: #121212;
+            padding: 80px 0;
+        }
+        .section_title {
+            font-size: 45px;
+            font-weight: 800;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .section_subtitle {
+            color: #888;
+            text-align: center;
+            font-size: 16px;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .info-card {
+            background: #1e1e1e;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: 0.3s;
+            height: 100%;
+        }
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: #fcce2d;
+            box-shadow: 0 10px 20px rgba(252, 206, 45, 0.1);
+        }
+        .icon-box {
+            font-size: 30px;
+            color: #fcce2d;
+            margin-bottom: 15px;
+        }
+        .info-card h4 {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .info-card p {
+            color: #aaa;
+            margin: 0;
+            font-size: 14px;
+        }
+        .form-wrapper {
+            background: #1e1e1e;
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid #333;
+        }
+        .custom-input {
+            width: 100%;
+            background: #121212;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        .custom-input:focus {
+            border-color: #fcce2d;
+            outline: none;
+            box-shadow: 0 0 10px rgba(252, 206, 45, 0.2);
+        }
+        .submit-btn {
+            background: #fcce2d;
+            color: #000;
+            font-weight: 800;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .submit-btn:hover {
+            background: #fff;
+            transform: scale(1.02);
+        }
+        .map-wrapper {
+            height: 100%;
+            min-height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #333;
+        }
+        .footer_section {
+            background-color: #1a1a1a;
+            padding-top: 50px;
+            padding-bottom: 20px;
+            color: #bbb;
+            margin-top: 50px;
+        }
+        .subscribe_box {
+            background-color: #222;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 5px solid #fcce2d;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .footer_logo a {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header_section">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light justify-content-between">
+                
+                <div class="d-flex align-items-center">
+                    <a class="navbar-brand" href="index.html">
+                        <i class="fa fa-globe" style="font-size: 36px; color: #fcce2d; margin-right: 10px;"></i>
+                        <div style="line-height: 1;">
+                            <span style="display: block; font-size: 24px; font-weight: 900; color: #333; letter-spacing: -1px;">GLOBAL</span>
+                            <span style="display: block; font-size: 12px; font-weight: 700; color: #fcce2d; letter-spacing: 3px;">VIZYON 🎓</span>
+                        </div>
+                    </a>
+                    
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav ml-4">
+                            <li class="nav-item"><a class="nav-link" href="index.html">🏠 Anasayfa</a></li>
+                            <li class="nav-item"><a class="nav-link" href="about.html">🏢 Hakkımızda</a></li>
+                            <li class="nav-item"><a class="nav-link" href="services.html">📚 Hizmetler</a></li>
+                            <li class="nav-item"><a class="nav-link" href="blog.html">📰 Blog</a></li>
+                            <li class="nav-item active"><a class="nav-link" href="contact.html">📞 İletişim</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="d-none d-lg-block">
+                    <ul class="social_icon_header mb-0">
+                        <li><a href="#" class="fb"><i class="fa fa-facebook"></i></a></li>
+                        <li><a href="#" class="tw"><i class="fa fa-twitter"></i></a></li>
+                        <li><a href="#" class="li"><i class="fa fa-linkedin"></i></a></li>
+                        <li><a href="#" class="in"><i class="fa fa-instagram"></i></a></li>
+                    </ul>
+                </div>
+
+            </nav>
+        </div>
+    </div>
+
+    <div class="contact_section">
+        <div class="container">
+            <h1 class="section_title">Bize <span style="color: #fcce2d;">Ulaşın</span> 📬</h1>
+            <p class="section_subtitle">Eğitim kariyerinizi planlamak için sizi İzmit'teki ofisimize bekliyoruz.</p>
+
+            <div class="row mb-5">
+                <div class="col-md-4 mb-4">
+                    <div class="info-card">
+                        <div class="icon-box"><i class="fa fa-phone"></i></div>
+                        <h4>Telefon</h4>
+                        <p>+90 262 303 00 00</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="info-card">
+                        <div class="icon-box"><i class="fa fa-envelope"></i></div>
+                        <h4>E-Posta</h4>
+                        <p>info@globalvizyon.com</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="info-card">
+                        <div class="icon-box"><i class="fa fa-map-marker"></i></div>
+                        <h4>Adres</h4>
+                        <p>KOÜ Teknoloji Fakültesi, İzmit</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="form-wrapper">
+                        <h3 style="color:#fff; font-weight:700; margin-bottom:20px; border-left:4px solid #fcce2d; padding-left:10px;">Mesaj Gönderin ✍️</h3>
+                        
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="text" id="name" class="custom-input" placeholder="Adınız Soyadınız" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" id="phone" class="custom-input" placeholder="Telefon Numaranız">
+                                </div>
+                            </div>
+                            <input type="email" id="email" class="custom-input" placeholder="E-posta Adresiniz" required>
+                            
+                            <input type="text" id="subject" class="custom-input" placeholder="Konu Başlığı (Örn: Dil Okulu)" required>
+                            
+                            <textarea id="message" class="custom-input" style="height: 150px; resize: none;" placeholder="Mesajınız..." required></textarea>
+                            <button type="submit" class="submit-btn">GÖNDER 🚀</button>
+                        </form>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="map-wrapper">
+                        <iframe 
+                            width="100%" 
+                            height="100%" 
+                            frameborder="0" 
+                            scrolling="no" 
+                            marginheight="0" 
+                            marginwidth="0" 
+                            src="https://maps.google.com/maps?q=Kocaeli%20Universitesi%20Teknoloji%20Fakultesi&t=&z=13&ie=UTF8&iwloc=&output=embed">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer_section">
+        <div class="container">
+            <div class="subscribe_box">
+                <h3 style="color: #fff; margin:0;">📩 Bültenimize Abone Olun</h3>
+                <div style="flex-grow:1; text-align:right;">
+                    <input type="text" placeholder="E-posta Adresiniz" style="padding:10px; border-radius:5px; border:none; width:60%;">
+                    <a href="#" class="btn btn-warning font-weight-bold ml-2">GÖNDER 🚀</a>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 style="color:#fff; margin-bottom:20px;">📞 İletişim</h4>
+                    <p>+90 262 303 00 00</p>
+                    <p>info@globalvizyon.com</p>
+                    <p>📍 İzmit, Kocaeli</p>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 style="color:#fff; margin-bottom:20px;">⚡ Hızlı Linkler</h4>
+                    <ul style="list-style:none; padding:0;">
+                        <li><a href="index.html" style="color:#bbb;">Anasayfa</a></li>
+                        <li><a href="about.html" style="color:#bbb;">Hakkımızda</a></li>
+                        <li><a href="services.html" style="color:#bbb;">Hizmetler</a></li>
+                        <li><a href="contact.html" style="color:#fcce2d;">İletişim</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                     <div class="footer_logo">
+                        <a href="#">
+                            <i class="fa fa-globe" style="font-size: 40px; color: #fcce2d; margin-right: 15px;"></i>
+                            <div style="line-height: 1;">
+                                <span style="display: block; font-size: 24px; font-weight: 900; color: #fff;">GLOBAL</span>
+                                <span style="display: block; font-size: 12px; font-weight: 700; color: #fcce2d;">VIZYON 🎓</span>
+                            </div>
+                        </a>
+                        <p style="margin-top:15px; font-size:13px;">Geleceğinizi profesyonellerle planlayın.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div style="background:#000; padding:15px; text-align:center; color:#666;">
+        <p style="margin:0;">© 2025 Tüm Hakları Saklıdır. <span style="color:#fcce2d;">Global Vizyon</span> 🌟</p>
+    </div>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-3.0.0.min.js"></script>
+    <script src="js/plugin.js"></script>
+    <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+    <script src="js/custom.js"></script>
+    <script src="js/owl.carousel.js"></script>
+    <script src="https:cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.js"></script>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Değerleri al
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const messageContent = document.getElementById('message').value;
+
+            // Telefonu mesajın içine ekle ki admin panelinde görünsün
+            const fullMessage = `📞 Telefon: ${phone}\n\n📝 Mesaj:\n${messageContent}`;
+
+            const newMessage = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                subject: subject,
+                message: fullMessage,
+                date: new Date().toLocaleDateString('tr-TR')
+            };
+
+            // LocalStorage'a kaydet (Admin Paneli burayı okuyacak)
+            let messages = JSON.parse(localStorage.getItem('globalVizyonMessages')) || [];
+            messages.unshift(newMessage);
+            localStorage.setItem('globalVizyonMessages', JSON.stringify(messages));
+
+            // Başarılı uyarısı ver
+            Swal.fire({
+                title: 'Harika!',
+                text: 'Mesajınız bize ulaştı. En kısa sürede dönüş yapacağız.',
+                icon: 'success',
+                confirmButtonText: 'Tamam',
+                confirmButtonColor: '#fcce2d'
+            });
+
+            this.reset(); // Formu temizle
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Global Vizyon - Hizmetlerimiz 📚</title>
+    
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="images/fevicon.png" type="image/gif" />
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Poppins:400,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.css" media="screen">
+
+    <style>
+        /* --- MEVCUT STİLLER (KORUNDU) --- */
+        body.modal-open { padding-right: 0 !important; overflow-y: scroll !important; }
+        .image_main { transition: all 0.3s ease; cursor: pointer; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .image_main:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
+        .footer_section { background-color: #2b2b2b !important; color: #bbb !important; }
+        .subscribe_container_custom { background-color: #1a1a1a; padding: 30px; border-radius: 10px; margin-bottom: 40px; border-left: 5px solid #fcce2d; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+        .information_text { color: #fff !important; margin-bottom: 20px; }
+        .footer_menu ul li a { color: #bbb !important; transition: 0.3s; }
+        .footer_menu ul li a:hover { color: #fcce2d !important; padding-left: 5px; }
+        .copyright_section { background-color: #111 !important; }
+    </style>
+</head>
+
+<body>
+    <div class="header_section">
+        <div class="header_bg">
+            <div class="container">
+                <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                    <a class="logo" href="index.html" style="text-decoration: none; display: flex; align-items: center;">
+                        <i class="fa fa-globe" style="font-size: 42px; color: #fcce2d; margin-right: 10px;"></i>
+                        <div style="line-height: 1;">
+                            <span style="display: block; font-size: 26px; font-weight: 900; color: #2b2b2b; letter-spacing: -1px;">GLOBAL</span>
+                            <span style="display: block; font-size: 13px; font-weight: 700; color: #fcce2d; letter-spacing: 3px; margin-left: 2px;">VIZYON 🎓</span>
+                        </div>
+                    </a>
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav mr-auto">
+                            <li class="nav-item"><a class="nav-link" href="index.html">🏠 Anasayfa</a></li>
+                            <li class="nav-item"><a class="nav-link" href="about.html">🏢 Hakkımızda</a></li>
+                            <li class="nav-item active"><a class="nav-link" href="services.html">📚 Hizmetler</a></li>
+                            <li class="nav-item"><a class="nav-link" href="blog.html">📰 Blog</a></li>
+                            <li class="nav-item"><a class="nav-link" href="contact.html">📞 İletişim</a></li>
+                        </ul>
+                        <div class="call_section">
+                            <ul>
+                                <li><a href="#"><img src="images/fb-icon.png"></a></li>
+                                <li><a href="#"><img src="images/twitter-icon.png"></a></li>
+                                <li><a href="#"><img src="images/linkedin-icon.png"></a></li>
+                                <li><a href="#"><img src="images/instagram-icon.png"></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <div class="services_section layout_padding">
+        <div class="container">
+            <h1 class="services_taital">🎓 <span style="color: #fcce2d">Eğitim</span> Programlarımız 🌍</h1>
+            <p class="services_text" style="text-align: center;">Geleceğinize yön verecek en iyi fırsatları sizin için derledik. 👇</p>
+            
+            <div class="services_section_2">
+                <div class="row" id="services-container">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer_section layout_padding margin_top_90">
+        <div class="container">
+            <div class="subscribe_container_custom">
+                <h3 style="color: #fff; display:inline-block; margin-bottom: 0;">📩 Bültenimize Abone Olun</h3>
+                <div style="flex-grow: 1; text-align: right;">
+                    <input type="text" class="email_text" placeholder="E-posta Adresiniz" style="width: 60%; display:inline-block; margin-right: 10px;">
+                    <div class="subscribe_bt" style="display: inline-block; float: none;"><a href="#">GÖNDER 🚀</a></div>
+                </div>
+            </div>
+
+            <div class="footer_section_2">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6">
+                        <h4 class="information_text">📞 İletişim</h4>
+                        <div class="call_text"><a href="#" style="color:#bbb;"><img src="images/call-icon1.png"><span class="padding_left_15">+90 262 303 00 00</span></a></div>
+                        <div class="call_text"><a href="#" style="color:#bbb;"><img src="images/mail-icon1.png"><span class="padding_left_15">info@globalvizyon.com</span></a></div>
+                        <div class="call_text" style="color:#bbb;"><span class="padding_left_15">📍 KOÜ Teknoloji Fak. İzmit</span></div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="information_main">
+                            <h4 class="information_text">ℹ️ Bilgilendirme</h4>
+                            <p class="many_text" style="color: #bbb;">Dünyanın kapılarını aralamak için sunduğumuz tüm eğitim programları ve danışmanlık hizmetleri hakkında detaylı bilgi alın.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="information_main">
+                            <h4 class="information_text">⚡ Hızlı Linkler</h4>
+                            <div class="footer_menu">
+                                <ul>
+                                    <li><a href="index.html">Anasayfa</a></li>
+                                    <li><a href="about.html">Hakkımızda</a></li>
+                                    <li><a href="services.html">Hizmetler</a></li>
+                                    <li><a href="blog.html">Blog</a></li>
+                                    <li><a href="contact.html">İletişim</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="information_main" style="margin-top: 15px;">
+                            <div class="footer_logo">
+                                <a href="index.html" style="text-decoration: none; display: flex; align-items: center;">
+                                    <i class="fa fa-globe" style="font-size: 40px; color: #fcce2d; margin-right: 15px;"></i>
+                                    <div style="line-height: 1; text-align: left;">
+                                        <span style="display: block; font-size: 24px; font-weight: 900; color: #ffffff; letter-spacing: 1px;">GLOBAL</span>
+                                        <span style="display: block; font-size: 12px; font-weight: 700; color: #fcce2d; letter-spacing: 2px;">VIZYON 🎓</span>
+                                    </div>
+                                </a>
+                                <p style="color: #666; font-size: 13px; margin-top: 15px;">Geleceğinizi şansa bırakmayın, profesyonellere güvenin.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="copyright_section">
+        <div class="container">
+            <p class="copyright_text" style="color: #666;">© 2025 Tüm Hakları Saklıdır. <span style="color: #fcce2d;">Global Vizyon</span> 🌟</p>
+        </div>
+    </div>
+
+    <div class="modal fade" id="dynamicServiceModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title font-weight-bold" id="serviceModalTitle"></h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <img id="serviceModalImg" src="" class="img-fluid rounded mb-3" style="border:1px solid #ddd; width:100%; max-height:400px; object-fit:cover;">
+                    <p id="serviceModalDesc" style="font-size:16px; line-height:1.6; color:#555;"></p>
+                    <div class="alert alert-info mt-3">
+                        <strong>💡 Bilgi:</strong> Bu program hakkında detaylı bilgi, fiyatlar ve başvuru şartları için uzman danışmanlarımızla görüşebilirsiniz.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a href="contact.html" class="btn btn-primary font-weight-bold">Fiyat Teklifi Al 💰</a>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat ❌</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-3.0.0.min.js"></script>
+    <script src="js/plugin.js"></script>
+    <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+    <script src="js/custom.js"></script>
+    <script src="js/owl.carousel.js"></script>
+    <script src="https:cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const container = document.getElementById('services-container');
+            
+            // LocalStorage'dan hizmetleri çek
+            let services = JSON.parse(localStorage.getItem('globalVizyonServices'));
+
+            // Eğer boşsa, varsayılan verileri yükle (Index.html ile aynı mantık)
+            if (!services || services.length === 0) {
+                services = [
+                    { id: 1, title: '🗣️ Dil Okulları', desc: 'Program Detayları & Fiyatlar 🔍', image: 'images/img-2.png' },
+                    { id: 2, title: '🎓 Üniversite Eğitimi', desc: 'Bölümler & Kabul Şartları 🏛️', image: 'images/img-3.png' },
+                    { id: 3, title: '✈️ Vize Danışmanlığı', desc: 'Gerekli Evraklar & Süreç 🛂', image: 'images/img-4.png' },
+                    { id: 4, title: '🎒 Work & Travel', desc: 'Başvuru Şartları & Tarihler 📅', image: 'images/img-5.png' }
+                ];
+                // Varsayılanları kaydet ki admin panelinde de görünsün
+                localStorage.setItem('globalVizyonServices', JSON.stringify(services));
+            }
+
+            // Kartları oluştur
+            services.forEach(item => {
+                // Tırnak işaretlerini kaçış karakteri ile düzelt
+                const safeTitle = item.title.replace(/'/g, "\\'");
+                const safeDesc = item.desc.replace(/'/g, "\\'");
+                const safeImg = item.image.replace(/'/g, "\\'");
+
+                const html = `
+                <div class="col-md-6 mb-4">
+                    <div class="image_main" onclick="showServiceModal('${safeTitle}', '${safeImg}', '${safeDesc}')">
+                        <img src="${item.image}" class="image_8" style="width:100%; height:250px; object-fit:cover;">
+                        <div class="text_main">
+                            <div class="seemore_text">${item.title}</div>
+                            <div style="color: #fff; font-size: 14px; margin-top: 5px; font-weight:bold;">
+                                ${item.desc}
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+                container.insertAdjacentHTML('beforeend', html);
+            });
+        });
+
+        // Modalı Açan Fonksiyon
+        function showServiceModal(title, img, desc) {
+            document.getElementById('serviceModalTitle').innerText = title;
+            document.getElementById('serviceModalImg').src = img;
+            document.getElementById('serviceModalDesc').innerText = desc;
+            $('#dynamicServiceModal').modal('show');
+        }
+    </script>
+</body>
+</html>
